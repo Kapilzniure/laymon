@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Storefront architecture
+- Keep all product, lookbook and journal fixtures in `src/data/mockStore.ts` so a future data provider can replace them.
+- This storefront is frontend-only; checkout creates a mock receipt and must never submit an order or payment externally.
+- Use Framer Motion only for transform and opacity, and honor reduced motion for all moving experiences.
