@@ -10,33 +10,495 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R333RouteImport } from './routes/333'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AfterHoursRouteImport } from './routes/after-hours'
+import { Route as ArchiveRouteImport } from './routes/archive'
+import { Route as BackstageRouteImport } from './routes/backstage'
+import { Route as CanvasRouteImport } from './routes/canvas'
+import { Route as FitStudioRouteImport } from './routes/fit-studio'
+import { Route as LookbookRouteImport } from './routes/lookbook'
+import { Route as ModelsRouteImport } from './routes/models'
+import { Route as RackRouteImport } from './routes/rack'
+import { Route as RunwayRouteImport } from './routes/runway'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAiAssistantRouteImport } from './routes/admin/ai-assistant'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin/analytics'
+import { Route as AdminCmsRouteImport } from './routes/admin/cms'
+import { Route as AdminCollectionsRouteImport } from './routes/admin/collections'
+import { Route as AdminCouponsRouteImport } from './routes/admin/coupons'
+import { Route as AdminCustomersRouteImport } from './routes/admin/customers'
+import { Route as AdminFinanceRouteImport } from './routes/admin/finance'
+import { Route as AdminInventoryRouteImport } from './routes/admin/inventory'
+import { Route as AdminLoyaltyRouteImport } from './routes/admin/loyalty'
+import { Route as AdminMarketingRouteImport } from './routes/admin/marketing'
+import { Route as AdminMobileRouteImport } from './routes/admin/mobile'
+import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
+import { Route as AdminOrdersRouteImport } from './routes/admin/orders'
+import { Route as AdminPosRouteImport } from './routes/admin/pos'
+import { Route as AdminProductsRouteImport } from './routes/admin/products'
+import { Route as AdminReturnsRouteImport } from './routes/admin/returns'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminStaffRouteImport } from './routes/admin/staff'
+import { Route as AdminWarehouseRouteImport } from './routes/admin/warehouse'
+import { Route as AdminWhatsappRouteImport } from './routes/admin/whatsapp'
+import { Route as CampaignsIndexRouteImport } from './routes/campaigns.index'
+import { Route as CampaignsChapterRouteImport } from './routes/campaigns.$chapter'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const R333Route = R333RouteImport.update({
+  id: '/333',
+  path: '/333',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AfterHoursRoute = AfterHoursRouteImport.update({
+  id: '/after-hours',
+  path: '/after-hours',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BackstageRoute = BackstageRouteImport.update({
+  id: '/backstage',
+  path: '/backstage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanvasRoute = CanvasRouteImport.update({
+  id: '/canvas',
+  path: '/canvas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FitStudioRoute = FitStudioRouteImport.update({
+  id: '/fit-studio',
+  path: '/fit-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LookbookRoute = LookbookRouteImport.update({
+  id: '/lookbook',
+  path: '/lookbook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModelsRoute = ModelsRouteImport.update({
+  id: '/models',
+  path: '/models',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RackRoute = RackRouteImport.update({
+  id: '/rack',
+  path: '/rack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RunwayRoute = RunwayRouteImport.update({
+  id: '/runway',
+  path: '/runway',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAiAssistantRoute = AdminAiAssistantRouteImport.update({
+  id: '/ai-assistant',
+  path: '/ai-assistant',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCmsRoute = AdminCmsRouteImport.update({
+  id: '/cms',
+  path: '/cms',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCollectionsRoute = AdminCollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCouponsRoute = AdminCouponsRouteImport.update({
+  id: '/coupons',
+  path: '/coupons',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCustomersRoute = AdminCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFinanceRoute = AdminFinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInventoryRoute = AdminInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoyaltyRoute = AdminLoyaltyRouteImport.update({
+  id: '/loyalty',
+  path: '/loyalty',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMarketingRoute = AdminMarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMobileRoute = AdminMobileRouteImport.update({
+  id: '/mobile',
+  path: '/mobile',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPosRoute = AdminPosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProductsRoute = AdminProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReturnsRoute = AdminReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStaffRoute = AdminStaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminWarehouseRoute = AdminWarehouseRouteImport.update({
+  id: '/warehouse',
+  path: '/warehouse',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
+  id: '/whatsapp',
+  path: '/whatsapp',
+  getParentRoute: () => AdminRoute,
+} as any)
+const CampaignsIndexRoute = CampaignsIndexRouteImport.update({
+  id: '/campaigns/',
+  path: '/campaigns/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampaignsChapterRoute = CampaignsChapterRouteImport.update({
+  id: '/campaigns/$chapter',
+  path: '/campaigns/$chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/333': typeof R333Route
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/after-hours': typeof AfterHoursRoute
+  '/archive': typeof ArchiveRoute
+  '/backstage': typeof BackstageRoute
+  '/canvas': typeof CanvasRoute
+  '/fit-studio': typeof FitStudioRoute
+  '/lookbook': typeof LookbookRoute
+  '/models': typeof ModelsRoute
+  '/rack': typeof RackRoute
+  '/runway': typeof RunwayRoute
+  '/shop': typeof ShopRoute
+  '/admin/ai-assistant': typeof AdminAiAssistantRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/cms': typeof AdminCmsRoute
+  '/admin/collections': typeof AdminCollectionsRoute
+  '/admin/coupons': typeof AdminCouponsRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/finance': typeof AdminFinanceRoute
+  '/admin/inventory': typeof AdminInventoryRoute
+  '/admin/loyalty': typeof AdminLoyaltyRoute
+  '/admin/marketing': typeof AdminMarketingRoute
+  '/admin/mobile': typeof AdminMobileRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/pos': typeof AdminPosRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/returns': typeof AdminReturnsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/staff': typeof AdminStaffRoute
+  '/admin/warehouse': typeof AdminWarehouseRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/campaigns/$chapter': typeof CampaignsChapterRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/campaigns/': typeof CampaignsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/333': typeof R333Route
+  '/about': typeof AboutRoute
+  '/after-hours': typeof AfterHoursRoute
+  '/archive': typeof ArchiveRoute
+  '/backstage': typeof BackstageRoute
+  '/canvas': typeof CanvasRoute
+  '/fit-studio': typeof FitStudioRoute
+  '/lookbook': typeof LookbookRoute
+  '/models': typeof ModelsRoute
+  '/rack': typeof RackRoute
+  '/runway': typeof RunwayRoute
+  '/shop': typeof ShopRoute
+  '/admin/ai-assistant': typeof AdminAiAssistantRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/cms': typeof AdminCmsRoute
+  '/admin/collections': typeof AdminCollectionsRoute
+  '/admin/coupons': typeof AdminCouponsRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/finance': typeof AdminFinanceRoute
+  '/admin/inventory': typeof AdminInventoryRoute
+  '/admin/loyalty': typeof AdminLoyaltyRoute
+  '/admin/marketing': typeof AdminMarketingRoute
+  '/admin/mobile': typeof AdminMobileRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/pos': typeof AdminPosRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/returns': typeof AdminReturnsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/staff': typeof AdminStaffRoute
+  '/admin/warehouse': typeof AdminWarehouseRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/campaigns/$chapter': typeof CampaignsChapterRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/admin': typeof AdminIndexRoute
+  '/campaigns': typeof CampaignsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/333': typeof R333Route
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/after-hours': typeof AfterHoursRoute
+  '/archive': typeof ArchiveRoute
+  '/backstage': typeof BackstageRoute
+  '/canvas': typeof CanvasRoute
+  '/fit-studio': typeof FitStudioRoute
+  '/lookbook': typeof LookbookRoute
+  '/models': typeof ModelsRoute
+  '/rack': typeof RackRoute
+  '/runway': typeof RunwayRoute
+  '/shop': typeof ShopRoute
+  '/admin/ai-assistant': typeof AdminAiAssistantRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/cms': typeof AdminCmsRoute
+  '/admin/collections': typeof AdminCollectionsRoute
+  '/admin/coupons': typeof AdminCouponsRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/finance': typeof AdminFinanceRoute
+  '/admin/inventory': typeof AdminInventoryRoute
+  '/admin/loyalty': typeof AdminLoyaltyRoute
+  '/admin/marketing': typeof AdminMarketingRoute
+  '/admin/mobile': typeof AdminMobileRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/pos': typeof AdminPosRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/returns': typeof AdminReturnsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/staff': typeof AdminStaffRoute
+  '/admin/warehouse': typeof AdminWarehouseRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/campaigns/$chapter': typeof CampaignsChapterRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/campaigns/': typeof CampaignsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/333'
+    | '/about'
+    | '/admin'
+    | '/after-hours'
+    | '/archive'
+    | '/backstage'
+    | '/canvas'
+    | '/fit-studio'
+    | '/lookbook'
+    | '/models'
+    | '/rack'
+    | '/runway'
+    | '/shop'
+    | '/admin/ai-assistant'
+    | '/admin/analytics'
+    | '/admin/cms'
+    | '/admin/collections'
+    | '/admin/coupons'
+    | '/admin/customers'
+    | '/admin/finance'
+    | '/admin/inventory'
+    | '/admin/loyalty'
+    | '/admin/marketing'
+    | '/admin/mobile'
+    | '/admin/notifications'
+    | '/admin/orders'
+    | '/admin/pos'
+    | '/admin/products'
+    | '/admin/returns'
+    | '/admin/settings'
+    | '/admin/staff'
+    | '/admin/warehouse'
+    | '/admin/whatsapp'
+    | '/campaigns/$chapter'
+    | '/product/$slug'
+    | '/admin/'
+    | '/campaigns/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/333'
+    | '/about'
+    | '/after-hours'
+    | '/archive'
+    | '/backstage'
+    | '/canvas'
+    | '/fit-studio'
+    | '/lookbook'
+    | '/models'
+    | '/rack'
+    | '/runway'
+    | '/shop'
+    | '/admin/ai-assistant'
+    | '/admin/analytics'
+    | '/admin/cms'
+    | '/admin/collections'
+    | '/admin/coupons'
+    | '/admin/customers'
+    | '/admin/finance'
+    | '/admin/inventory'
+    | '/admin/loyalty'
+    | '/admin/marketing'
+    | '/admin/mobile'
+    | '/admin/notifications'
+    | '/admin/orders'
+    | '/admin/pos'
+    | '/admin/products'
+    | '/admin/returns'
+    | '/admin/settings'
+    | '/admin/staff'
+    | '/admin/warehouse'
+    | '/admin/whatsapp'
+    | '/campaigns/$chapter'
+    | '/product/$slug'
+    | '/admin'
+    | '/campaigns'
+  id:
+    | '__root__'
+    | '/'
+    | '/333'
+    | '/about'
+    | '/admin'
+    | '/after-hours'
+    | '/archive'
+    | '/backstage'
+    | '/canvas'
+    | '/fit-studio'
+    | '/lookbook'
+    | '/models'
+    | '/rack'
+    | '/runway'
+    | '/shop'
+    | '/admin/ai-assistant'
+    | '/admin/analytics'
+    | '/admin/cms'
+    | '/admin/collections'
+    | '/admin/coupons'
+    | '/admin/customers'
+    | '/admin/finance'
+    | '/admin/inventory'
+    | '/admin/loyalty'
+    | '/admin/marketing'
+    | '/admin/mobile'
+    | '/admin/notifications'
+    | '/admin/orders'
+    | '/admin/pos'
+    | '/admin/products'
+    | '/admin/returns'
+    | '/admin/settings'
+    | '/admin/staff'
+    | '/admin/warehouse'
+    | '/admin/whatsapp'
+    | '/campaigns/$chapter'
+    | '/product/$slug'
+    | '/admin/'
+    | '/campaigns/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R333Route: typeof R333Route
+  AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AfterHoursRoute: typeof AfterHoursRoute
+  ArchiveRoute: typeof ArchiveRoute
+  BackstageRoute: typeof BackstageRoute
+  CanvasRoute: typeof CanvasRoute
+  FitStudioRoute: typeof FitStudioRoute
+  LookbookRoute: typeof LookbookRoute
+  ModelsRoute: typeof ModelsRoute
+  RackRoute: typeof RackRoute
+  RunwayRoute: typeof RunwayRoute
+  ShopRoute: typeof ShopRoute
+  CampaignsChapterRoute: typeof CampaignsChapterRoute
+  ProductSlugRoute: typeof ProductSlugRoute
+  CampaignsIndexRoute: typeof CampaignsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +510,336 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/333': {
+      id: '/333'
+      path: '/333'
+      fullPath: '/333'
+      preLoaderRoute: typeof R333RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/after-hours': {
+      id: '/after-hours'
+      path: '/after-hours'
+      fullPath: '/after-hours'
+      preLoaderRoute: typeof AfterHoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/backstage': {
+      id: '/backstage'
+      path: '/backstage'
+      fullPath: '/backstage'
+      preLoaderRoute: typeof BackstageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/canvas': {
+      id: '/canvas'
+      path: '/canvas'
+      fullPath: '/canvas'
+      preLoaderRoute: typeof CanvasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fit-studio': {
+      id: '/fit-studio'
+      path: '/fit-studio'
+      fullPath: '/fit-studio'
+      preLoaderRoute: typeof FitStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lookbook': {
+      id: '/lookbook'
+      path: '/lookbook'
+      fullPath: '/lookbook'
+      preLoaderRoute: typeof LookbookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/models': {
+      id: '/models'
+      path: '/models'
+      fullPath: '/models'
+      preLoaderRoute: typeof ModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rack': {
+      id: '/rack'
+      path: '/rack'
+      fullPath: '/rack'
+      preLoaderRoute: typeof RackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/runway': {
+      id: '/runway'
+      path: '/runway'
+      fullPath: '/runway'
+      preLoaderRoute: typeof RunwayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ai-assistant': {
+      id: '/admin/ai-assistant'
+      path: '/ai-assistant'
+      fullPath: '/admin/ai-assistant'
+      preLoaderRoute: typeof AdminAiAssistantRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/cms': {
+      id: '/admin/cms'
+      path: '/cms'
+      fullPath: '/admin/cms'
+      preLoaderRoute: typeof AdminCmsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/collections': {
+      id: '/admin/collections'
+      path: '/collections'
+      fullPath: '/admin/collections'
+      preLoaderRoute: typeof AdminCollectionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/coupons': {
+      id: '/admin/coupons'
+      path: '/coupons'
+      fullPath: '/admin/coupons'
+      preLoaderRoute: typeof AdminCouponsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/customers': {
+      id: '/admin/customers'
+      path: '/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AdminCustomersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/finance': {
+      id: '/admin/finance'
+      path: '/finance'
+      fullPath: '/admin/finance'
+      preLoaderRoute: typeof AdminFinanceRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/inventory': {
+      id: '/admin/inventory'
+      path: '/inventory'
+      fullPath: '/admin/inventory'
+      preLoaderRoute: typeof AdminInventoryRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/loyalty': {
+      id: '/admin/loyalty'
+      path: '/loyalty'
+      fullPath: '/admin/loyalty'
+      preLoaderRoute: typeof AdminLoyaltyRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/marketing': {
+      id: '/admin/marketing'
+      path: '/marketing'
+      fullPath: '/admin/marketing'
+      preLoaderRoute: typeof AdminMarketingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/mobile': {
+      id: '/admin/mobile'
+      path: '/mobile'
+      fullPath: '/admin/mobile'
+      preLoaderRoute: typeof AdminMobileRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/notifications': {
+      id: '/admin/notifications'
+      path: '/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminNotificationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pos': {
+      id: '/admin/pos'
+      path: '/pos'
+      fullPath: '/admin/pos'
+      preLoaderRoute: typeof AdminPosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/products': {
+      id: '/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AdminProductsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/returns': {
+      id: '/admin/returns'
+      path: '/returns'
+      fullPath: '/admin/returns'
+      preLoaderRoute: typeof AdminReturnsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/staff': {
+      id: '/admin/staff'
+      path: '/staff'
+      fullPath: '/admin/staff'
+      preLoaderRoute: typeof AdminStaffRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/warehouse': {
+      id: '/admin/warehouse'
+      path: '/warehouse'
+      fullPath: '/admin/warehouse'
+      preLoaderRoute: typeof AdminWarehouseRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/whatsapp': {
+      id: '/admin/whatsapp'
+      path: '/whatsapp'
+      fullPath: '/admin/whatsapp'
+      preLoaderRoute: typeof AdminWhatsappRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/campaigns/': {
+      id: '/campaigns/'
+      path: '/campaigns'
+      fullPath: '/campaigns/'
+      preLoaderRoute: typeof CampaignsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campaigns/$chapter': {
+      id: '/campaigns/$chapter'
+      path: '/campaigns/$chapter'
+      fullPath: '/campaigns/$chapter'
+      preLoaderRoute: typeof CampaignsChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAiAssistantRoute: typeof AdminAiAssistantRoute
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminCmsRoute: typeof AdminCmsRoute
+  AdminCollectionsRoute: typeof AdminCollectionsRoute
+  AdminCouponsRoute: typeof AdminCouponsRoute
+  AdminCustomersRoute: typeof AdminCustomersRoute
+  AdminFinanceRoute: typeof AdminFinanceRoute
+  AdminInventoryRoute: typeof AdminInventoryRoute
+  AdminLoyaltyRoute: typeof AdminLoyaltyRoute
+  AdminMarketingRoute: typeof AdminMarketingRoute
+  AdminMobileRoute: typeof AdminMobileRoute
+  AdminNotificationsRoute: typeof AdminNotificationsRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminPosRoute: typeof AdminPosRoute
+  AdminProductsRoute: typeof AdminProductsRoute
+  AdminReturnsRoute: typeof AdminReturnsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStaffRoute: typeof AdminStaffRoute
+  AdminWarehouseRoute: typeof AdminWarehouseRoute
+  AdminWhatsappRoute: typeof AdminWhatsappRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAiAssistantRoute: AdminAiAssistantRoute,
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminCmsRoute: AdminCmsRoute,
+  AdminCollectionsRoute: AdminCollectionsRoute,
+  AdminCouponsRoute: AdminCouponsRoute,
+  AdminCustomersRoute: AdminCustomersRoute,
+  AdminFinanceRoute: AdminFinanceRoute,
+  AdminInventoryRoute: AdminInventoryRoute,
+  AdminLoyaltyRoute: AdminLoyaltyRoute,
+  AdminMarketingRoute: AdminMarketingRoute,
+  AdminMobileRoute: AdminMobileRoute,
+  AdminNotificationsRoute: AdminNotificationsRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
+  AdminPosRoute: AdminPosRoute,
+  AdminProductsRoute: AdminProductsRoute,
+  AdminReturnsRoute: AdminReturnsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminStaffRoute: AdminStaffRoute,
+  AdminWarehouseRoute: AdminWarehouseRoute,
+  AdminWhatsappRoute: AdminWhatsappRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R333Route: R333Route,
+  AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AfterHoursRoute: AfterHoursRoute,
+  ArchiveRoute: ArchiveRoute,
+  BackstageRoute: BackstageRoute,
+  CanvasRoute: CanvasRoute,
+  FitStudioRoute: FitStudioRoute,
+  LookbookRoute: LookbookRoute,
+  ModelsRoute: ModelsRoute,
+  RackRoute: RackRoute,
+  RunwayRoute: RunwayRoute,
+  ShopRoute: ShopRoute,
+  CampaignsChapterRoute: CampaignsChapterRoute,
+  ProductSlugRoute: ProductSlugRoute,
+  CampaignsIndexRoute: CampaignsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

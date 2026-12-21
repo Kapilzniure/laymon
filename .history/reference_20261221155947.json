@@ -1,0 +1,872 @@
+{
+  "metadata": {
+    "project": "LAYMON (@laymon.clo) Flagship Reference Spec",
+    "total_videos": 15,
+    "purpose": "Structured frame-by-frame UI, animation, layout, and cutout specification extracted from all 15 uploaded reference videos for direct use in Antigravity or design engineering."
+  },
+  "cross_video_rules": {
+    "cutout_standard": "Models, hanging garments, and floating sneakers sit directly on open #FFFFFF or warm ivory (#F5F1EB / #EFECE6) canvases with soft floor/wall contact shadows—never inside bordered gray or mismatched rectangular boxes.",
+    "theme_duality": "High-key white/ivory studio default contrasted with deliberate pitch-dark editorial lookbook and spotlight chapters.",
+    "typography": "Minimalist 10-11px uppercase nav/meta labels paired with crisp sans display headlines, occasional italic serif accents (Shop the Look / New Collection), and oversized ghosted background typography.",
+    "interaction_pillars": [
+      "Full-width scrollable real-people 'Try the Look' / Catwalk runway with depth-of-field blur, hotspot pins, and synced 'In this look' bundle panel",
+      "Bare floating chrome hanging rail with 3/4 side-profile garments that flip front-facing on hover and open a blurred full-screen inspector lightbox",
+      "3D concave curved horizontal carousel, radial/hexagonal works ring, and 3D elliptical sneaker/accessory orbit",
+      "Fanned tilted card deck that morphs into a split rounded product modal",
+      "Frosted slide-over cart drawer with fly-to-bag motion and inline size/color selectors"
+    ]
+  },
+  "videos": [
+    {
+      "id": 1,
+      "filename": "1000014255.mp4",
+      "duration_seconds": 28,
+      "creator_or_studio": null,
+      "demo_brand": "SYSTEMS",
+      "overlay_text": "One store. Two looks. $97",
+      "viewports_shown": ["desktop", "laptop"],
+      "theme_and_palette": {
+        "mode": "dark_and_light_duality",
+        "primary_colors": ["#08090C", "#FFFFFF", "#F4F4F2", "#1A2230"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Hero",
+          "details": "Full-bleed dark editorial portrait (oversized reflective shield sunglasses, silver rings) with top-left nav (HOME, SHOP ALL, CONTACT), centered SYSTEMS wordmark, corner metadata (2026 / S/S, LIMITED RELEASE)."
+        },
+        {
+          "time": "00:03",
+          "section": "Split Drop Interlude",
+          "details": "Stark white band with giant 'NEW' left and 'DROP' right split by a narrow vertical photo strip showing dark denim with a silver chain and padlock."
+        },
+        {
+          "time": "00:06",
+          "section": "Latest Arrivals",
+          "details": "Minimal white canvas with scrolling marquee ticker strip above a centered 3-model 'LATEST ARRIVALS' studio preview."
+        },
+        {
+          "time": "00:10",
+          "section": "The Archive Transition",
+          "details": "Warm minimalist interior shot framed under 'THE ARCHIVE' transitioning into stacked giant typography."
+        },
+        {
+          "time": "00:13",
+          "section": "Spotlight Menu Wall",
+          "details": "Full-viewport dark room featuring giant centered stacked uppercase links: LOOKBOOK, ESSENTIALS, ACCESSORIES over a muted hooded figure backdrop."
+        },
+        {
+          "time": "00:16",
+          "section": "Editorial Lookbook Grid",
+          "details": "Dark-mode 'EDITORIAL LOOKBOOK' gallery ('Explore the latest silhouettes and looks from our studio') with 4-column desktop / 3-column laptop moody editorial cards (sofa shoot, vintage red car squad, ring close-up, crouched pose, sunglasses flash)."
+        },
+        {
+          "time": "00:20",
+          "section": "Newsletter & Footer",
+          "details": "Light minimalist 'JOIN THE ARCHIVE' signup block and clean SYSTEMS studio footer."
+        },
+        {
+          "time": "00:23",
+          "section": "Shop All Products",
+          "details": "Clean light-ground 4-column product grid featuring straight-on male models in dark tee, dark overshirt, brown jacket, and beige jacket."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Dark/light editorial duality",
+        "Narrow vertical photo aperture splitting 'NEW' and 'DROP'",
+        "Stacked giant spotlight category wall (LOOKBOOK / ESSENTIALS / ACCESSORIES)",
+        "Dedicated dark-mode EDITORIAL LOOKBOOK gallery",
+        "Clean 4-column studio catalog grid"
+      ],
+      "media_and_cutout_requirements": [
+        "Full-bleed 16:9 dark flash hero",
+        "Vertical macro denim/hardware strip",
+        "Moody 4:5 nightlife/editorial lookbook cards",
+        "Uniform off-white studio catalog portraits"
+      ],
+      "laymon_mapping": ["HeroDuality", "NewDropSplit", "SpotlightWall", "EditorialJournal", "ShopGrid"]
+    },
+    {
+      "id": 2,
+      "filename": "1000014254.mp4",
+      "duration_seconds": 7.8,
+      "creator_or_studio": null,
+      "demo_brand": "URBAN Chic",
+      "overlay_text": "Next Level Web Design",
+      "viewports_shown": ["desktop"],
+      "theme_and_palette": {
+        "mode": "light",
+        "primary_colors": ["#FFFFFF", "#F8F7F5", "#111111", "#8C8881"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Shop the Look Runway",
+          "details": "Italic serif-accented 'Shop the Look' heading ('Looks styled head to toe. Tap a pin to explore.'). Full-body cutout models stand across an open light canvas; center model sharp, flanking models faded/smaller. Right panel ('Select Size') shows 3 garment thumbnails and black 'Add full look to bag' bar."
+        },
+        {
+          "time": "00:01",
+          "section": "Runway Advance",
+          "details": "Horizontal transition brings black graphic tee + maxi skirt model to center; right panel syncs dynamically to that outfit's top and skirt."
+        },
+        {
+          "time": "00:03",
+          "section": "Runway Advance",
+          "details": "Next transition centers glossy black puffer + wide jeans model; right panel displays 3 pieces."
+        },
+        {
+          "time": "00:05",
+          "section": "Focused Look Mode",
+          "details": "Heading changes to look name ('Grocery Time' / 'Tap a pin to shop the piece.'). Flanking models hide cleanly leaving only the active cutout model centered with clickable hotspot pins on jacket, shirt, and jeans."
+        },
+        {
+          "time": "00:06",
+          "section": "Focused Panel Sync",
+          "details": "Right panel strictly displays the focused look's 3 items (Dark Chocolate Puffer Jacket, White & Tan Button-Down Shirt, Frayed Wide-Leg Jeans) plus bottom 'Add full look to bag' CTA and top-right reset icon."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Open-canvas horizontal real-people runway",
+        "One-click zoom into isolated single-look mode (title swaps to look name)",
+        "Clickable numbered/dot pins directly on worn garments",
+        "Synced right-side 'Select Size' panel with 'Add full look to bag'"
+      ],
+      "media_and_cutout_requirements": [
+        "Full-body transparent PNG model cutouts",
+        "Clean isolated garment thumbnails matching each model"
+      ],
+      "laymon_mapping": ["CatwalkRunway"]
+    },
+    {
+      "id": 3,
+      "filename": "1000014253.mp4",
+      "duration_seconds": 14.033,
+      "creator_or_studio": "@CREATIVESLIDEE.SPACE",
+      "demo_brand": "PRESSURE®",
+      "overlay_text": "FIRE GARMENTS ON A BASIC SHOPIFY THEME IS CRAZY WORK.",
+      "viewports_shown": ["desktop"],
+      "theme_and_palette": {
+        "mode": "light_with_dark_editorial_bands",
+        "primary_colors": ["#FFFFFF", "#F6F5F2", "#111111", "#222224"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Hero",
+          "details": "Gritty full-bleed subway train doors photo with model inside, bold 'PRESSURE®' wordmark and small bordered 'SHOP NOW!' button centered."
+        },
+        {
+          "time": "00:02",
+          "section": "Newsletter Split Modal",
+          "details": "Sharp-cornered split popup ('THE INSIDER LIST — A little closer.', 'New pieces, studio stories and first access. Never too much.', Email input, black 'Join the list', 'Maybe later') with candid direct-flash heart-cutout tee photo on left half; blurred 'New arrivals' grid behind."
+        },
+        {
+          "time": "00:04",
+          "section": "Shop the look",
+          "details": "Clean white stage with full-body model centered, flanking side models softly faded, and minimalist 'In this look' right column (Volume Tee, Wide Baggy Jean)."
+        },
+        {
+          "time": "00:06",
+          "section": "Stacked Editorial Banners",
+          "details": "Full-bleed dark backstage portrait ('WORN DIFFERENT.' over draped muslin studio backdrop with C-stand) stacked directly over candid concrete-stairs duo photo (black and white hoodies, sunglasses, phone)."
+        },
+        {
+          "time": "00:08",
+          "section": "Monumental Footer",
+          "details": "Huge centered 'PRESSURE®' wordmark + stylized P monogram, 'FORMED UNDER PRESSURE' kicker, tagline ('Room to move. Space to be yourself. Everyday pieces. Your own direction.'), 4-column studio index (Visit us/Hours, Client services, Company, Social, Country/currency)."
+        },
+        {
+          "time": "00:11",
+          "section": "Outro",
+          "details": "Fade to @CREATIVESLIDEE.SPACE attribution."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Split-screen candid-photo newsletter popup modal",
+        "Dark raw-drape & stairs editorial interludes between clean white shop sections",
+        "Monumental edge-to-edge brand wordmark footer with 4-column studio index"
+      ],
+      "media_and_cutout_requirements": [
+        "Raw direct-flash candid bedroom/studio photos",
+        "Unscripted stairs duo lifestyle banner",
+        "Full-body studio cutouts for 'Shop the look'"
+      ],
+      "laymon_mapping": ["HeroDuality", "NewsletterSplitModal", "CatwalkRunway", "EditorialJournal", "Footer"]
+    },
+    {
+      "id": 4,
+      "filename": "1000014251.mp4",
+      "duration_seconds": 18.466,
+      "creator_or_studio": "@CREATIVESLIDEE.SPACE",
+      "demo_brand": "PRESSURE®",
+      "overlay_text": "CLOTHING BRAND OWNERS, WATCH THIS.",
+      "viewports_shown": ["mobile"],
+      "theme_and_palette": {
+        "mode": "light_with_dark_editorial_bands",
+        "primary_colors": ["#FFFFFF", "#F5F5F3", "#111111", "#6D6C68"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Mobile Hero Carousel",
+          "details": "Group shot of 4 models in matching cloud-wash tie-dye sets ('A DIFFERENT SHADE.', 'SHOP CLOUD WASH' button) with slim horizontal bottom slide progress bars."
+        },
+        {
+          "time": "00:02",
+          "section": "New Additions Grid",
+          "details": "Clean 2-column mobile grid ('New additions', 'VIEW ALL') showing isolated Volume Zip Hoodie ($80.00, SALE), Raw Crop Hoodie ($84.00, NEW), white tee, and dark wide-leg denim with top-right bookmark icons."
+        },
+        {
+          "time": "00:05",
+          "section": "Mobile Shop the Look",
+          "details": "'DAILY UNIFORM / BOXY' ($148.00 badge). Back-facing boxy tee model centered with circular hotspot pins, faded flanking models, horizontal progress bar with < / > arrows, stacked 'In this look' cards below."
+        },
+        {
+          "time": "00:08",
+          "section": "Dark Banner & Hoodies Collection",
+          "details": "Dark banner ('THE EVERYDAY EDIT — OFF THE CLOCK.', 'DISCOVER THE ESSENTIALS') leading into 2-column 'Hoodies Collection' with cream/black hoodies and tiny inline circular color swatch dots."
+        },
+        {
+          "time": "00:11",
+          "section": "Journal & 50/50 BTS Split",
+          "details": "Card 'The space in between.' above a raw BTS studio frame (stylist in black hoodie adjusting model's black tank in front of dark drape) paired with 'A wardrobe. Your own way.' and bordered 'DISCOVER OUR PERSPECTIVE' button."
+        },
+        {
+          "time": "00:14",
+          "section": "Activities Collage & Footer",
+          "details": "3-column lifestyle strip ('A look at life around the collection') leading into monumental mobile PRESSURE® footer with 'Join the community'."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Mobile-first 2-column catalog grid with SALE/NEW pills, bookmark icon, and inline color dots",
+        "Compact mobile 'Shop the look' with arrows and stacked piece cards",
+        "Raw stylist-on-set BTS split storytelling block",
+        "3-column candid lifestyle strip"
+      ],
+      "media_and_cutout_requirements": [
+        "Group campaign hero photo",
+        "White-background isolated hoodies/tees/denim",
+        "Stylist-on-set candid BTS frame"
+      ],
+      "laymon_mapping": ["HeroDuality", "ShopGrid", "CatwalkRunway", "EditorialJournal", "Footer"]
+    },
+    {
+      "id": 5,
+      "filename": "1000014249.mp4",
+      "duration_seconds": 23.333,
+      "creator_or_studio": "@web.randd",
+      "demo_brand": "web-rand.com",
+      "overlay_text": "Online stores in 2027",
+      "viewports_shown": ["desktop", "mobile"],
+      "theme_and_palette": {
+        "mode": "light_ivory",
+        "primary_colors": ["#F8F5EE", "#FFFFFF", "#111111", "#8B7D6B", "#C82D24"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "The Linen Layers",
+          "details": "Synchronized desktop + mobile lookbook on warm ivory studio canvas. 3 full-body models standing smoothly; right panel displays 3 white-background garment cards with inline XS S M L XL size buttons and individual black 'Add +' pills."
+        },
+        {
+          "time": "00:03",
+          "section": "The Camel Overcoat",
+          "details": "Glides to camel overcoat model centered with circular white hotspot pins (1, 2, 3) on coat, knit, and trousers; synced cards right."
+        },
+        {
+          "time": "00:06",
+          "section": "The City Suit",
+          "details": "Glides to oversized charcoal double-breasted suit model with red active hotspot dot."
+        },
+        {
+          "time": "00:10",
+          "section": "Add-to-Bag Flight Animation",
+          "details": "Branded white paper shopping bag rises beside the camel coat model displaying added garment thumbnails."
+        },
+        {
+          "time": "00:13",
+          "section": "Live Cart Bar Feedback",
+          "details": "Animated confirmation bar underneath right-rail garment list confirms items flying into the cart."
+        },
+        {
+          "time": "00:16",
+          "section": "Slide-Over 'Your bag' Drawer",
+          "details": "Clean white drawer slides over right side of desktop (full drawer on mobile) showing garment thumbnails, prices ($285.00, $125.00, $165.00), - 1 + steppers, remove X icons, and Subtotal ($575.00)."
+        },
+        {
+          "time": "00:20",
+          "section": "Outro",
+          "details": "Fade to @WEB.RANDD."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Inline XS–XL size buttons directly inside each 'In this look' garment card",
+        "Physical add-to-bag flight animation with shopping bag visual",
+        "Synchronized responsive desktop + mobile lookbook rail",
+        "Clean slide-over 'Your bag' drawer with quantity steppers"
+      ],
+      "media_and_cutout_requirements": [
+        "Full-body studio model cutouts matching warm ivory canvas",
+        "Pure-white background product flat-lay/hanger cards"
+      ],
+      "laymon_mapping": ["CatwalkRunway", "FlyToBagAnimation", "BagCheckoutDrawer"]
+    },
+    {
+      "id": 6,
+      "filename": "1000014247.mp4",
+      "duration_seconds": 17.3,
+      "creator_or_studio": "@ONLINE.BY.ANNIE",
+      "demo_brand": "OFFLINE",
+      "overlay_text": "next level web design",
+      "viewports_shown": ["desktop"],
+      "theme_and_palette": {
+        "mode": "light_studio",
+        "primary_colors": ["#F1ECE6", "#FFFFFF", "#111111", "#D85C9B"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Hanging Boutique Rack",
+          "details": "'GO OUT. LOG OFF. — Your next night out is hanging right here.' Horizontal chrome wall pipe mounted across an off-white studio wall holding 8-9 angled mini dresses in 3/4 profile, black tote bag prop bottom-left, hovered item price caption below."
+        },
+        {
+          "time": "00:02",
+          "section": "Split Product Modal (Out of Office)",
+          "details": "Rack softly blurs behind a large centered rounded split card: model shot left with pill toggle underneath ('On model' | 'On the hanger'); right column has title, $95.00, description, 'Pick your size: XS S M L XL', black 'ADD TO BAG' button, left/right < > edge arrows, CLOSE top-right."
+        },
+        {
+          "time": "00:05",
+          "section": "Split Product Modal (Hotline)",
+          "details": "Cycled smoothly via arrow to hot-pink cowl-neck dress ($105.00) while preserving modal context."
+        },
+        {
+          "time": "00:08",
+          "section": "Rack Hover Interaction",
+          "details": "Back on hanging rail hovering a yellow dress ('Plot Twist' / $99) showing gentle highlight separation."
+        },
+        {
+          "time": "00:11",
+          "section": "Rack Hover & Bag Trigger",
+          "details": "Bottom centered pill 'Every piece in our bag' / lineup summary below hovered garment."
+        },
+        {
+          "time": "00:14",
+          "section": "Frosted 'Your night-out lineup.' Drawer",
+          "details": "Frosted translucent slide-over drawer over darkened blurred rack showing itemized garments, prices ($109.00, $95.00, $99.00), and running total."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Boutique hanging chrome pipe rack with corner brand tote prop",
+        "Split-screen modal with 'On model' | 'On the hanger' pill toggle",
+        "External < / > arrows to cycle pieces without closing modal",
+        "Frosted backdrop-blurred 'Your night-out lineup.' slide-over bag drawer"
+      ],
+      "media_and_cutout_requirements": [
+        "3/4 angled side-profile hanging garment cutouts",
+        "Matching straight-on hanger cutouts + full-body 'On model' shots"
+      ],
+      "laymon_mapping": ["ChromeRack", "GarmentInspectorModal", "BagCheckoutDrawer"]
+    },
+    {
+      "id": 7,
+      "filename": "1000014245.mp4",
+      "duration_seconds": 18.666,
+      "creator_or_studio": "@HANZIFE",
+      "demo_brand": "NORTH (hanzife-orbit-gallery.myshopify.com)",
+      "overlay_text": null,
+      "viewports_shown": ["mobile"],
+      "theme_and_palette": {
+        "mode": "light_minimal",
+        "primary_colors": ["#F4F4F4", "#FFFFFF", "#111111", "#B21E8E"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "5-Person Radial Orbit Gallery",
+          "details": "Italic serif 'New Collection', bold uppercase 'COBALT UTILITY BUNDLE', price pill ($212.00 area). Center model sharp with 4 numbered hotspot pins; 2 flanking models on each side scale smaller and blur progressively along an elliptical depth arc. 'In this look (4 PIECES)' below."
+        },
+        {
+          "time": "00:02",
+          "section": "Frosted Bottom Sheet (Cargo)",
+          "details": "Tapping a pin slides up a translucent rounded bottom sheet over the blurred gallery: thumbnail, 'Cargo' ($92), circular ringed 'Color: Black' swatches (black, pink, lavender), 'Size: S' selector, full-width black 'ADD TO BAG' button."
+        },
+        {
+          "time": "00:05",
+          "section": "Frosted Bottom Sheet (Overshirt)",
+          "details": "Pin reveals 'The Magenta Loom Overshirt' ($84), ringed magenta dot, S M L XL pills (L active), 'ADD TO BAG'."
+        },
+        {
+          "time": "00:08",
+          "section": "Orbit Swipe (Urban Layered Essentials Set)",
+          "details": "Active female model wearing beanie (1), magenta overshirt (2), beige wide cargos (3), sneakers (4). Horizontal 'In this look' strip below shows 'Beanie' with '+' quick add."
+        },
+        {
+          "time": "00:11",
+          "section": "Shopify Product Page Transition",
+          "details": "Navigates seamlessly into standard mobile PDP ('Urban Layered Essentials Set', '$189.00', Color thumbnail strip, Size buttons)."
+        },
+        {
+          "time": "00:14",
+          "section": "Outro",
+          "details": "Fade to @HANZIFE."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "5-model radial elliptical depth-blur orbit gallery on mobile",
+        "Numbered pins launching a frosted rounded bottom sheet quick-shop",
+        "Ringed color swatch dots and compact S–XL size pills",
+        "Direct link from bundle card to full PDP"
+      ],
+      "media_and_cutout_requirements": [
+        "Full-body transparent PNG cutouts styled for depth layering",
+        "Clean studio garment thumbnails matching each pin"
+      ],
+      "laymon_mapping": ["RadialOrbitBundle"]
+    },
+    {
+      "id": 8,
+      "filename": "1000014243.mp4",
+      "duration_seconds": 16.033,
+      "creator_or_studio": "@BLACK.OPS.STUDIO",
+      "demo_brand": "Try the Look (Runway)",
+      "overlay_text": "Websites in 2026",
+      "viewports_shown": ["desktop", "mobile"],
+      "theme_and_palette": {
+        "mode": "light_pure_white",
+        "primary_colors": ["#FFFFFF", "#111111", "#888888", "#E03A2E"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Full-Width 6-Model Lineup",
+          "details": "Clean white stage ('Try the Look. Six looks, styled head to toe. Tap a pin to see the piece.') with top pill nav (Home, Runway) and 6 full-body male streetwear cutouts lined edge-to-edge above a minimal bottom scrubber."
+        },
+        {
+          "time": "00:02",
+          "section": "Active Focus (Studio Day)",
+          "details": "Selected model (black boxy tee, wide blue jeans, cap) isolated razor-sharp in center; right 'In this look' column displays Hoodie Black, Air Jordan 12 Retro, etc., with black 'Add full look to bag' CTA."
+        },
+        {
+          "time": "00:05",
+          "section": "Horizontal Slide Scrubbing",
+          "details": "Flanking models spread evenly left/right while active look stays crisp and highlighted."
+        },
+        {
+          "time": "00:08",
+          "section": "Bottom Progress Scrubber",
+          "details": "Wide horizontal stage displaying active index bar beneath the lineup with mobile bottom-sheet sync shown alongside."
+        },
+        {
+          "time": "00:11",
+          "section": "Outro",
+          "details": "Fade to @BLACK.OPS.STUDIO."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Wide 6-model continuous studio floor runway",
+        "Minimal bottom timeline scrubber (01–06)",
+        "Synced desktop right panel & mobile bottom card",
+        "One-tap 'Add full look to bag'"
+      ],
+      "media_and_cutout_requirements": [
+        "6+ full-body transparent PNG cutouts on matching daylight tone"
+      ],
+      "laymon_mapping": ["CatwalkRunway"]
+    },
+    {
+      "id": 9,
+      "filename": "1000014241.mp4",
+      "duration_seconds": 9.366,
+      "creator_or_studio": "@VELVETICA.STUDIO",
+      "demo_brand": "Try the Look (Mobile)",
+      "overlay_text": "Comment reply: 'Now show me how does it look on mobile?'",
+      "viewports_shown": ["mobile"],
+      "theme_and_palette": {
+        "mode": "light_pure_white",
+        "primary_colors": ["#FFFFFF", "#F4F4F4", "#111111"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "The City Edit",
+          "details": "Hand-held mobile swipe view: centered male model in grey crewneck + wide denim, faded side models peeking left/right. Bottom sticky horizontal card shows sneaker (Air Jordan 12 Retro, $149.00, '+') above solid black 'Add full look — $460.00' button."
+        },
+        {
+          "time": "00:01",
+          "section": "Gallery Opening",
+          "details": "Thumb swipe smoothly shifts olive sweater + brown pants model into center focus; bottom carousel updates to Sweatshirt Olive ($188.00) and total $480.00."
+        },
+        {
+          "time": "00:03",
+          "section": "Studio Day",
+          "details": "Next swipe focuses brown crewneck + grey sweatpants model; bottom carousel updates to Crewneck ($188.00)."
+        },
+        {
+          "time": "00:05",
+          "section": "Outro",
+          "details": "Fade to @VELVETICA.STUDIO."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Responsive thumb-swipe snap runway on mobile",
+        "Compact horizontal bottom garment carousel synced to active model",
+        "Pinned full-width 'Add full look — $price' black pill CTA"
+      ],
+      "media_and_cutout_requirements": [
+        "Transparent PNG full-body cutouts scaled cleanly for 375px–430px screens"
+      ],
+      "laymon_mapping": ["CatwalkRunway"]
+    },
+    {
+      "id": 10,
+      "filename": "1000014239.mp4",
+      "duration_seconds": 19.466,
+      "creator_or_studio": "maisonblock",
+      "demo_brand": "KERB (Catwalk)",
+      "overlay_text": "SHOP THE LOOK — Catwalk by Maisonblock.",
+      "viewports_shown": ["desktop", "mobile"],
+      "theme_and_palette": {
+        "mode": "warm_ivory",
+        "primary_colors": ["#F5F0E8", "#FFFFFF", "#111111", "#FFB5E1", "#D72B24"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Auto-Catwalk Floor",
+          "details": "Warm ivory studio stage ('the floor.') with full-body models walking/sliding smoothly; red-and-black flare leather pants male model on right, pink hoodie model left. Bottom timeline bar displays look numbers (05, 06) plus play/pause toggle."
+        },
+        {
+          "time": "00:02",
+          "section": "Look 02 · Bubblegum",
+          "details": "Auto-scroll brings oversized bubblegum-pink hoodie & wide sweatpant model into sharp foreground while flanking models blur smoothly behind (timeline markers 03 04 05 06)."
+        },
+        {
+          "time": "00:05",
+          "section": "Pin Selection Focus",
+          "details": "Single-model focus with large white numbered circular hotspot pins (1 on hoodie, 2 on sweatpants) and subtle caption 'TAP A DOT TO SHOP THE PIECE'."
+        },
+        {
+          "time": "00:08",
+          "section": "In This Look Drawer",
+          "details": "Slide-over panel ('Look 02 · Bubblegum', '2 PIECES', Bag 0 top-right). Card 1: Oversized Hoodie Bubblegum ($78.00) with X exclude toggle, circular XS S M L XL size buttons (XL crossed out), 'Choose size' bar. Card 2: Wide Sweatpant ($68.00) with + include toggle. Bottom: 'Complete the look (2 pieces) — $146.00' + 'Add full look to bag →'."
+        },
+        {
+          "time": "00:11",
+          "section": "Mobile Preview",
+          "details": "Phone mockup demonstrating 'Wear the whole look.' responsive adaptation."
+        },
+        {
+          "time": "00:14",
+          "section": "Brand Card",
+          "details": "Promo display of Catwalk by Maisonblock on iMac."
+        },
+        {
+          "time": "00:17",
+          "section": "Lineup Overview",
+          "details": "5-model horizontal row preview (Add full look to bag — $520.00) and URL maisonblock.com/products/catwalk."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Auto-play & pause catwalk timeline scrubber (01–06 + play/pause)",
+        "Include/exclude piece toggles (+ / X) dynamically recalculating bundle price",
+        "Inline XS–XL size selector with crossed-out out-of-stock states",
+        "Numbered pulsing hotspot pins on isolated focused model"
+      ],
+      "media_and_cutout_requirements": [
+        "High-res full-body transparent PNG cutouts in expressive streetwear",
+        "Matching studio flat-lay garment thumbnails"
+      ],
+      "laymon_mapping": ["CatwalkRunway"]
+    },
+    {
+      "id": 11,
+      "filename": "1000014238.mp4",
+      "duration_seconds": 28.9,
+      "creator_or_studio": "Jainav Bansal (ECHO+)",
+      "demo_brand": "ECHO+",
+      "overlay_text": "I hate boring Portfolio Websites",
+      "viewports_shown": ["desktop"],
+      "theme_and_palette": {
+        "mode": "light_and_dark_avant_garde",
+        "primary_colors": ["#FFFFFF", "#E8E8E6", "#0A0A0B", "#525255"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Hero",
+          "details": "High-key white background with monochrome backlit silhouette portrait centered in front of giant light-grey kinetic display text 'EXPLORE MY PORTFOLIO', minimal thin nav (HOME, ABOUT ME, EXPERIENCE, PROJECTS, LANDING PAGES, SERVICES)."
+        },
+        {
+          "time": "00:03",
+          "section": "About Portal Frame",
+          "details": "Full-bleed monochrome illustrative Starry-Night landscape overlaid with giant 'ABOUT ME' text framing a tall dark rounded glass aperture card in the center."
+        },
+        {
+          "time": "00:07",
+          "section": "Kinetic Experience Wall",
+          "details": "Dark band ('WHERE I'VE BEEN') placing crisp foreground white text over giant scrolling dim background typography ('CREATIVE TECH / 2025 / SELF-DIRECTED')."
+        },
+        {
+          "time": "00:10",
+          "section": "Featured Project Peek",
+          "details": "Light band displaying wide featured card flanked by edge-cropped neighbor cards and faint ghosted 'ECHO' watermark text behind."
+        },
+        {
+          "time": "00:14",
+          "section": "3D Curved Perspective Carousel",
+          "details": "'LANDING PAGES' horizontal showcase where wide cards physically bend/curve inward along a 3D concave arc (perspective + rotateY) left and right around the flat center card ('SHN')."
+        },
+        {
+          "time": "00:17",
+          "section": "Hexagonal / Radial Works Ring",
+          "details": "'WORKS '26' centered inside a crisp 6-card hexagonal ring of editorial thumbnails orbiting on a clean light-grey backdrop."
+        },
+        {
+          "time": "00:21",
+          "section": "Floating Bottom Pill Dock",
+          "details": "Showcase strip ('ARTSFORM 501') featuring a sleek dark compact floating pill navigation bar hovering at bottom-center."
+        },
+        {
+          "time": "00:25",
+          "section": "Expanded Dock & Giant Footer",
+          "details": "Expanded dark floating pill menu displaying quick jump tags hovering above massive cropped 'LET'S TALK' footer typography."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Text-behind-subject monochrome silhouette hero",
+        "Surreal centered portal aperture card over full-bleed art",
+        "3D concave curved perspective horizontal carousel",
+        "Hexagonal 6-card radial gallery ring (WORKS '26)",
+        "Floating expandable dark bottom pill dock"
+      ],
+      "media_and_cutout_requirements": [
+        "Backlit silhouette cutout hero",
+        "Wide 16:9 campaign shots for curved 3D carousel",
+        "6 balanced editorial shots for radial ring"
+      ],
+      "laymon_mapping": ["HeroDuality", "PortalManifesto", "CurvedCarousel", "RadialWorksRing", "FloatingDock"]
+    },
+    {
+      "id": 12,
+      "filename": "1000014237.mp4",
+      "duration_seconds": 18.833,
+      "creator_or_studio": "@UIUXZAID",
+      "demo_brand": "Taehee (WOOLAN FASHION)",
+      "overlay_text": "Before / After",
+      "viewports_shown": ["desktop"],
+      "theme_and_palette": {
+        "mode": "light_rounded_modern",
+        "primary_colors": ["#FFFFFF", "#F8F8F8", "#111111", "#E6683C", "#4BA8E8"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Before Wireframe",
+          "details": "5 empty tilted blue-grey wireframe cards fanned gently with 2 tiny floating pill labels."
+        },
+        {
+          "time": "00:02",
+          "section": "After Entrance",
+          "details": "Single rounded orange-backdrop studio portrait card slides smoothly up from bottom-center."
+        },
+        {
+          "time": "00:05",
+          "section": "The Ultimate COLLECTIONS",
+          "details": "5 vibrant tilted rounded editorial photo cards fanned cleanly in an overlapping arc with subtle colorful angled badges and black pill CTA below."
+        },
+        {
+          "time": "00:08",
+          "section": "Best Selling Product Row",
+          "details": "Heading 'Best Selling Product Of The COLLECTION'. Fanned deck spreads out into a neat 5-card rounded horizontal row with rotated pastel accent pill badges floating off corners, product titles and prices beneath."
+        },
+        {
+          "time": "00:11",
+          "section": "Selection Morph",
+          "details": "Active card scales smoothly forward while sibling cards slide aside; 'WOOLAN FASHION' label slides in."
+        },
+        {
+          "time": "00:14",
+          "section": "Expanded Split Product Card",
+          "details": "Morphs into a clean rounded split modal: tall rounded portrait photo left; title ('WOOLAN FASHION'), $98.00, description, circular 'SELECT SIZE' (S M L XL XXL) pills, ringed 'SELECT COLOR' dots, black pill 'ADD TO CART' right."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Tilted fanned card deck fanning outward into a clean product row",
+        "Rotated floating pastel pill badges on card corners",
+        "Shared-element morph (layoutId) from card deck into split rounded product modal",
+        "Circular size pills + ringed color dots"
+      ],
+      "media_and_cutout_requirements": [
+        "5 bold color-pop rounded editorial portrait cards"
+      ],
+      "laymon_mapping": ["FannedDeck"]
+    },
+    {
+      "id": 13,
+      "filename": "1000013125.mp4",
+      "duration_seconds": 20.566,
+      "creator_or_studio": "@webforge6",
+      "demo_brand": "Try the Look / LUKA 5",
+      "overlay_text": "Websites in 2026",
+      "viewports_shown": ["desktop"],
+      "theme_and_palette": {
+        "mode": "light_pure_white",
+        "primary_colors": ["#FFFFFF", "#F6F6F6", "#111111", "#6C2B27"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Try the Look Runway",
+          "details": "Pure-white open runway stage with 5 full-body streetwear cutouts, right 'In this look' rail with thumbnail cards and black 'Add full look to bag' CTA."
+        },
+        {
+          "time": "00:05",
+          "section": "Chrome Hanging Rail",
+          "details": "Full-width bare chrome horizontal rail across pure white holding 12-13 hoodies and jackets tightly side-by-side in 3/4 side profile. Center hovered grey hoodie flips straight-on front-facing while neighbors shift outward."
+        },
+        {
+          "time": "00:08",
+          "section": "Clean Split Product Inspector",
+          "details": "Clicking hovered hoodie zooms cleanly into massive front-facing hoodie cutout on left, minimal spec column right (title, price, black 'Add to Bag' button) on pure white."
+        },
+        {
+          "time": "00:11",
+          "section": "3D Elliptical Sneaker Orbit",
+          "details": "5-6 sneaker cutouts travel smoothly along a diagonal curved 3D arc over pure white with giant faint background typography ('OBSESSED') and side text ('LUKA 5 / $149.00')."
+        },
+        {
+          "time": "00:14",
+          "section": "Sneaker Detail View",
+          "details": "Hero floating sneaker ('AIR JORDAN 12 RETRO') centered-left, 5 small angle/variant thumbnails aligned bottom-left, bold stacked title + size grid + dark burgundy 'Add to bag' button right."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Seamless white chaining of Runway -> Hanging Rail -> Split Inspector -> 3D Sneaker Orbit",
+        "12-piece side-profile hanging rack that parts left/right on hover",
+        "Diagonal 3D elliptical floating sneaker arc with angle thumbnail strip"
+      ],
+      "media_and_cutout_requirements": [
+        "Transparent PNG full-body models",
+        "12+ angled + front-facing hoodie cutouts",
+        "Isolated multi-angle sneaker/accessory PNG cutouts"
+      ],
+      "laymon_mapping": ["CatwalkRunway", "ChromeRack", "GarmentInspectorModal", "OrbitAccessories"]
+    },
+    {
+      "id": 14,
+      "filename": "1000013124.mp4",
+      "duration_seconds": 11.666,
+      "creator_or_studio": null,
+      "demo_brand": "nike-makkrozjs.myshopify.com",
+      "overlay_text": "Mobile Preview",
+      "viewports_shown": ["mobile"],
+      "theme_and_palette": {
+        "mode": "light_pure_white",
+        "primary_colors": ["#FFFFFF", "#F2F2F0", "#111111"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Mobile Hanging Rack",
+          "details": "'NEW COLLECTION | PREMIUM STREETWEAR' above a horizontal bare rail showing heavyweight hoodies hanging in 3/4 profile with tiny floating white price-tag pills near hooks ($129, $149). Clean caption strip below: 'Crafted in heavyweight fleece. Cut oversized. Made to last.' + 'Shop the Collection →'."
+        },
+        {
+          "time": "00:02",
+          "section": "Horizontal Rail Swipe",
+          "details": "Smooth thumb swipe gliding across hanging hoodies with dot pagination indicator below."
+        },
+        {
+          "time": "00:04",
+          "section": "Try the Look (Gallery Opening)",
+          "details": "Centered cutout male model in boxy white tee + baggy jeans flanked by side models; bottom strip shows sneaker card + '+' and next garment peeking right."
+        },
+        {
+          "time": "00:06",
+          "section": "Try the Look (Studio Day)",
+          "details": "Swipe focuses light-grey crewneck model; bottom bar shows Hoodie ($189.00) + full-width black 'Add full look — $460.00'."
+        },
+        {
+          "time": "00:08",
+          "section": "Single-Model Hotspot Focus",
+          "details": "Isolated centered model with floating hotspot pin label ('Luka 5') and 'TAP A DOT TO SHOP THE PIECE' note."
+        },
+        {
+          "time": "00:10",
+          "section": "Mobile 3D Sneaker Orbit",
+          "details": "Sneakers rotate along diagonal 3D curved arc ('LUKA 5') above tiny thumbnail picker and crisp numeric size grid (40–45)."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Mobile swipeable hanging rack with floating hook price-tag pills",
+        "Thumb-driven Try the Look snap carousel with bottom bundle bar",
+        "Responsive diagonal 3D elliptical sneaker orbit with compact numeric size grid"
+      ],
+      "media_and_cutout_requirements": [
+        "3/4 side-profile hoodie cutouts",
+        "Full-body transparent PNG cutouts",
+        "Isolated sneaker cutouts"
+      ],
+      "laymon_mapping": ["ChromeRack", "CatwalkRunway", "OrbitAccessories"]
+    },
+    {
+      "id": 15,
+      "filename": "1000013123.mp4",
+      "duration_seconds": 23,
+      "creator_or_studio": "@DANVORASTUDIO",
+      "demo_brand": "Death Squad",
+      "overlay_text": null,
+      "viewports_shown": ["desktop"],
+      "theme_and_palette": {
+        "mode": "light_minimal_grain",
+        "primary_colors": ["#EBE9E3", "#FFFFFF", "#111111", "#202226"]
+      },
+      "key_timestamps": [
+        {
+          "time": "00:00",
+          "section": "Hanging Rail (Hover Item 2)",
+          "details": "Minimal textured off-white wall with top-left 'ABOUT', centered script logo, top-right 'CONTACT'. Bare brushed-chrome horizontal pipe rail with wall brackets holds 9 garments tightly in angled 3/4 side profile. Hovered black tee flips straight-on front-facing, parts adjacent hangers, displays title beneath."
+        },
+        {
+          "time": "00:03",
+          "section": "Hover Glide (Center Long Sleeve)",
+          "details": "Glides smoothly to center black graphic long sleeve ('Escape The Permanent Underclass'), flipping front-facing while neighbors nudge cleanly outward."
+        },
+        {
+          "time": "00:06",
+          "section": "Hover Glide (White Floral Tee)",
+          "details": "White floral tee ('Made This Flowers Tee') rotates cleanly straight-on while side garments push outward."
+        },
+        {
+          "time": "00:10",
+          "section": "Blurred-Rail Lightbox Inspector",
+          "details": "Clicking opens centered crisp cutout of the tee directly over the softly blurred full-width rail (backdrop-blur). Features circular '<' and '>' arrows left/right, '06 / 10' index counter, title, 'SEE AVAILABILITY' pill button, and 'CLOSE' top-right."
+        },
+        {
+          "time": "00:13",
+          "section": "Hover Glide (Right Tee)",
+          "details": "Glides smoothly to white graphic long sleeve near right side of rail."
+        },
+        {
+          "time": "00:16",
+          "section": "Resting Rail State & Marquee",
+          "details": "All 9 garments return smoothly to overlapping angled 3/4 profile along bare rail; centered pill button 'SEE AVAILABILITY' sits above a continuous dark bottom ticker ('NEW DESIGNS DAILY • SUBSCRIBE TO OUR NEWSLETTER •')."
+        },
+        {
+          "time": "00:20",
+          "section": "Outro",
+          "details": "Fade to @DANVORASTUDIO."
+        }
+      ],
+      "signature_ui_and_interactions": [
+        "Bare floating chrome pipe rail with bracket ends over subtle textured studio wall",
+        "True side-profile -> front-facing hover flip with neighbor outward displacement",
+        "Full-screen blurred-rail lightbox with < / > arrows and 06 / 10 counter",
+        "Bottom-edge dark continuous ticker strip + 'SEE AVAILABILITY' pill"
+      ],
+      "media_and_cutout_requirements": [
+        "Paired transparent PNGs for every garment: 45-degree 3/4 side profile AND straight-on front view"
+      ],
+      "laymon_mapping": ["ChromeRack", "GarmentInspectorModal"]
+    }
+  ]
+}
