@@ -9,11 +9,27 @@ import b0 from "@/assets/basics-0.asset.json";
 import b1 from "@/assets/basics-1.asset.json";
 import b2 from "@/assets/basics-2.asset.json";
 import b3 from "@/assets/basics-3.asset.json";
-export const campaignImage = campaign.url;
+import night from "@/assets/night-editorial.asset.json";
+import stage from "@/assets/stage-editorial.asset.json";
+import street from "@/assets/street-editorial.asset.json";
+import film from "@/assets/fashion-film.asset.json";
+import filmPoster from "@/assets/fashion-poster.asset.json";
+export const campaignImage = night.url;
+export const editorialImages = [night.url, stage.url, street.url];
+export const reels = [
+ { id: 1, title: "After hours. On your terms.", tag: "NIGHT OUT", video: film.url, poster: filmPoster.url, items: ["espresso-crop", "black-cargos"] },
+ { id: 2, title: "The city is your runway.", tag: "STREET", video: film.url, poster: street.url, items: ["onyx-baby", "black-cargos"] },
+ { id: 3, title: "Off duty. Never off form.", tag: "CAFE RUN", video: film.url, poster: stage.url, items: ["cream-zip", "grey-pants"] },
+];
+export const fabrics = [
+ { title: "01 / THE EMBROIDERY", text: "Quiet marks. Close-up intention.", image: h2.url },
+ { title: "02 / THE FLEECE", text: "A heavier hand. A softer interior.", image: h3.url },
+ { title: "03 / THE HARDWARE", text: "Zip it up. Change the silhouette.", image: street.url },
+];
 export const lookbookImage = lookbook.url;
 export const sizes = ["S", "M", "L", "XL"] as const;
 export type Size = (typeof sizes)[number];
-export type Category = "Hoodies" | "Sweatpants" | "Tees";
+export type Category = "Hoodies" | "Sweatpants" | "Tees" | "Cropped Hoodies" | "Baby Tees" | "Cargos" | "Sets" | "Accessories";
 export type Product = {
   id: string;
   name: string;
@@ -26,6 +42,10 @@ export type Product = {
   stock: Record<Size, number>;
   badge: string;
   drop: number;
+  womenswear?: boolean;
+  detailImage?: string;
+  modelImage?: string;
+  demoPrice?: boolean;
 };
 const stock: Record<Size, number> = { S: 8, M: 12, L: 3, XL: 0 };
 export const products: Product[] = [
@@ -147,6 +167,36 @@ export const products: Product[] = [
     drop: 3,
   },
 ];
+const variants: Array<{ category: Category; name: string; colors: string[]; price: number; gsm: number; drop: number; womenswear?: boolean; demoPrice?: boolean }> = [
+ { category: "Cropped Hoodies", name: "Raw-Hem Cropped Hoodie", colors: ["Espresso", "Slate", "Cream"], price: 2100, gsm: 380, drop: 5, womenswear: true },
+ { category: "Cropped Hoodies", name: "Zip-Up Crop", colors: ["Espresso", "Slate", "Cream"], price: 2100, gsm: 380, drop: 5, womenswear: true },
+ { category: "Baby Tees", name: "Ribbed Baby Tee", colors: ["Onyx", "Chalk", "Berry"], price: 1150, gsm: 220, drop: 5, womenswear: true },
+ { category: "Tees", name: "Relaxed Drop Tee", colors: ["Charcoal"], price: 1200, gsm: 240, drop: 3 },
+ { category: "Cargos", name: "Wide-Leg Cargo", colors: ["Black", "Slate"], price: 2400, gsm: 320, drop: 5 },
+ { category: "Sets", name: "Matching Lounge Set", colors: ["Cream", "Espresso"], price: 3900, gsm: 320, drop: 5, womenswear: true, demoPrice: true },
+ { category: "Accessories", name: "Knit Beanie", colors: ["Onyx"], price: 650, gsm: 180, drop: 5, demoPrice: true },
+ { category: "Accessories", name: "Studio Tote Bag", colors: ["Chalk"], price: 850, gsm: 280, drop: 5, demoPrice: true },
+ { category: "Accessories", name: "Everyday Socks", colors: ["Chalk"], price: 350, gsm: 180, drop: 5, demoPrice: true },
+];
+const palette: Record<string, string> = { Espresso: "#46332c", Slate: "#626773", Cream: "#ddd3bd", Onyx: "#17171c", Chalk: "#ece8dc", Berry: "#85334c", Charcoal: "#414144", Black: "#222222" };
+variants.forEach((v) => v.colors.forEach((color) => {
+ const id = v.name === "Raw-Hem Cropped Hoodie" ? `${color.toLowerCase()}-crop` : v.name === "Zip-Up Crop" ? `${color.toLowerCase()}-zip` : v.category === "Baby Tees" ? `${color.toLowerCase()}-baby` : v.category === "Cargos" ? `${color.toLowerCase()}-cargos` : `${color.toLowerCase()}-${v.name.toLowerCase().replaceAll(" ", "-")}`;
+ products.push({ ...v, id, color, colorCode: palette[color] ?? "#777777", image: v.category === "Baby Tees" || v.category === "Tees" ? street.url : v.category === "Cargos" ? stage.url : night.url, detailImage: street.url, modelImage: stage.url, stock: { ...stock }, badge: color === "Berry" ? "LOW STOCK" : "NEW" });
+}));
+export const categoryPills = ["All", "Womenswear", "Hoodies", "Bottoms", "Sets", "Tees", "Accessories"];
+export function matchesCategory(p: Product, category: string) {
+ if (category === "All") return true;
+ if (category === "Womenswear") return !!p.womenswear;
+ if (category === "Bottoms") return p.category === "Sweatpants" || p.category === "Cargos";
+ if (category === "Hoodies") return p.category === "Hoodies" || p.category === "Cropped Hoodies";
+ if (category === "Tees") return p.category === "Tees" || p.category === "Baby Tees";
+ return p.category === category;
+}
+export function estimateSize(height: number, weight: number): Size | null {
+ if (!Number.isFinite(height) || !Number.isFinite(weight) || height < 120 || height > 220 || weight < 30 || weight > 180) return null;
+ const score = weight + (height - 165) * 0.35;
+ return score < 55 ? "S" : score < 70 ? "M" : score < 85 ? "L" : "XL";
+}
 export const looks = [
   {
     id: 1,
@@ -170,6 +220,10 @@ export const looks = [
     items: ["black-hoodie", "brown-tee", "black-pants"],
   },
 ];
+looks.push(
+ { id: 4, title: "After hours. No apologies.", subtitle: "ESPRESSO / SLATE", position: 75, items: ["espresso-crop", "onyx-baby", "black-cargos"] },
+ { id: 5, title: "The cafe-run edit.", subtitle: "CREAM / ASH", position: 100, items: ["cream-zip", "chalk-baby", "grey-pants"] },
+);
 export const chapters = [
   {
     drop: 2,
@@ -193,6 +247,7 @@ export const chapters = [
     image: h1.url,
   },
 ];
+chapters.push({ drop: 5, title: "Worn close. After hours.", label: "After-Hours Womens", category: "Cropped Hoodies", image: night.url });
 export const journal = [
   {
     id: "details",
@@ -207,15 +262,15 @@ export const journal = [
     number: "02",
     tag: "OUTSIDE THE STUDIO",
     title: "From our city, for your everyday.",
-    image: campaign.url,
-    body: "Kathmandu is our point of departure. Between concrete rooftops and the streets below, we find our rhythm. Clothes for moving through your own city, at your own pace. This editorial is a mock story with original generated campaign imagery.",
+    image: street.url,
+    body: "Kathmandu is our point of departure. Between concrete rooftops and the streets below, we find our rhythm. Clothes for moving through your own city, at your own pace. This editorial is a mock story with royalty-free editorial stock imagery.",
   },
   {
     id: "process",
     number: "03",
     tag: "THE PROCESS",
     title: "Built to become your uniform.",
-    image: lookbook.url,
+    image: stage.url,
     body: "A boxy cut. A little more weight. A palette that makes getting dressed feel effortless. This collection brings the hoodie, tee, and sweatpant together in one considered lineup. Sample editorial content — real production and packaging stories can replace it.",
   },
 ];
