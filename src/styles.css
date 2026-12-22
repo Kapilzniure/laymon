@@ -470,32 +470,57 @@ textarea:focus-visible {
  * Scoped strictly under `.admin-root` so public storefront CSS is untouched.
  * ============================================================================ */
 .admin-root {
-  --admin-bg: 240 12% 3.5%;
-  --admin-surface: 240 10% 7%;
-  --admin-surface-2: 240 10% 10.5%;
-  --admin-surface-3: 240 8% 14.5%;
-  --admin-border: 42 12% 92% / 0.12;
-  --admin-border-hover: 42 12% 92% / 0.28;
-  --admin-text: 45 25% 94%;
-  --admin-text-secondary: 40 8% 66%;
-  --admin-text-tertiary: 40 6% 48%;
-  --admin-accent: 45 25% 94%;
-  --admin-accent-hover: 42 20% 85%;
-  --admin-accent-fg: 240 12% 4%;
-  --admin-accent-soft: 45 25% 94% / 0.1;
-  --admin-success: 132 14% 58%;
-  --admin-success-soft: 132 14% 58% / 0.14;
-  --admin-warning: 38 24% 68%;
-  --admin-warning-soft: 38 24% 68% / 0.14;
-  --admin-danger: 36 14% 64%;
-  --admin-danger-soft: 45 18% 90% / 0.09;
-  --admin-info: 220 8% 72%;
-  --admin-info-soft: 220 8% 72% / 0.13;
+  --admin-bg: 240 10% 5.5%;
+  --admin-surface: 240 8% 10.5%;
+  --admin-surface-2: 240 8% 15.5%;
+  --admin-surface-3: 240 7% 21%;
+  --admin-border: 45 18% 94% / 0.19;
+  --admin-border-hover: 45 22% 96% / 0.38;
+  --admin-text: 45 28% 97%;
+  --admin-text-secondary: 42 14% 82%;
+  --admin-text-tertiary: 42 10% 66%;
+  --admin-accent: 45 28% 95%;
+  --admin-accent-hover: 42 22% 86%;
+  --admin-accent-fg: 240 12% 5%;
+  --admin-accent-soft: 45 25% 95% / 0.14;
+  --admin-success: 138 22% 66%;
+  --admin-success-soft: 138 22% 66% / 0.16;
+  --admin-warning: 40 34% 72%;
+  --admin-warning-soft: 40 34% 72% / 0.18;
+  --admin-danger: 38 20% 74%;
+  --admin-danger-soft: 45 18% 92% / 0.14;
+  --admin-info: 215 16% 78%;
+  --admin-info-soft: 215 16% 78% / 0.16;
 
   background-color: hsl(var(--admin-bg));
   color: hsl(var(--admin-text));
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* LAYMON Studio Daylight Mode (Warm Bone Ivory + Obsidian Ink — Zero Red/Rainbow) */
+.admin-root.admin-light {
+  --admin-bg: 42 26% 94%;
+  --admin-surface: 0 0% 100%;
+  --admin-surface-2: 40 20% 96%;
+  --admin-surface-3: 38 16% 90%;
+  --admin-border: 240 8% 12% / 0.13;
+  --admin-border-hover: 240 8% 12% / 0.3;
+  --admin-text: 240 10% 8%;
+  --admin-text-secondary: 240 6% 28%;
+  --admin-text-tertiary: 240 5% 44%;
+  --admin-accent: 240 10% 8%;
+  --admin-accent-hover: 240 8% 20%;
+  --admin-accent-fg: 45 28% 96%;
+  --admin-accent-soft: 240 10% 8% / 0.08;
+  --admin-success: 142 24% 32%;
+  --admin-success-soft: 142 24% 32% / 0.12;
+  --admin-warning: 36 32% 36%;
+  --admin-warning-soft: 36 32% 36% / 0.13;
+  --admin-danger: 28 18% 34%;
+  --admin-danger-soft: 28 18% 34% / 0.12;
+  --admin-info: 220 14% 36%;
+  --admin-info-soft: 220 14% 36% / 0.11;
 }
 
 .admin-root * {
@@ -524,20 +549,22 @@ textarea:focus-visible {
 
 .admin-input {
   width: 100%;
-  border-radius: 0.5rem;
+  min-height: 42px;
+  border-radius: 0.625rem;
   border: 1px solid hsl(var(--admin-border));
   background-color: hsl(var(--admin-surface-2));
-  padding: 0.5rem 0.75rem;
-  font-size: 13px;
+  padding: 0.55rem 0.85rem;
+  font-size: 14px;
   color: hsl(var(--admin-text));
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 .admin-input::placeholder {
   color: hsl(var(--admin-text-tertiary));
 }
 .admin-input:focus {
   border-color: hsl(var(--admin-accent));
+  background-color: hsl(var(--admin-surface));
 }
 
 /* ============================================================================

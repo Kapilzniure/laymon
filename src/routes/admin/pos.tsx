@@ -56,6 +56,9 @@ function AdminPosPage() {
   const [couponCode, setCouponCode] = useState("");
   const [cart, setCart] = useState<PosCartItem[]>([]);
   const [submitting, setSubmitting] = useState(false);
+  const [mobilePane, setMobilePane] = useState<"catalog" | "checkout">("catalog");
+
+  const cartItemCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   const filteredProducts = products.filter((p) =>
     `${p.shortName} ${p.color} ${p.category}`.toLowerCase().includes(search.toLowerCase()),
@@ -134,10 +137,36 @@ function AdminPosPage() {
       />
 
       <div className="p-3.5 sm:p-6">
+        {/* Sleek Segmented Mobile Catalog ↔ Checkout Switcher */}
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] p-1 xl:hidden">
+          <button
+            type="button"
+            onClick={() => setMobilePane("catalog")}
+            className={`h-9 rounded-lg text-[12.5px] font-semibold transition-colors ${
+              mobilePane === "catalog"
+                ? "bg-[hsl(var(--admin-surface-3))] text-[hsl(var(--admin-text))] border border-[hsl(var(--admin-border-hover))]"
+                : "text-[hsl(var(--admin-text-secondary))]"
+            }`}
+          >
+            Pick Items ({filteredProducts.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobilePane("checkout")}
+            className={`h-9 rounded-lg text-[12.5px] font-semibold transition-colors ${
+              mobilePane === "checkout"
+                ? "bg-[hsl(var(--admin-surface-3))] text-[hsl(var(--admin-text))] border border-[hsl(var(--admin-border-hover))]"
+                : "text-[hsl(var(--admin-text-secondary))]"
+            }`}
+          >
+            Checkout Cart ({cartItemCount})
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
           {/* Left Catalog Picker */}
-          <div className="space-y-4 xl:col-span-7">
-            <AdminCard className="p-4">
+          <div className={`space-y-4 xl:col-span-7 ${mobilePane === "checkout" ? "hidden xl:block" : "block"}`}>
+            <AdminCard className="p-3.5 sm:p-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--admin-text-tertiary))]" />
                 <input
@@ -152,30 +181,30 @@ function AdminPosPage() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.slice(0, 18).map((p) => (
-                <AdminCard key={p.id} className="overflow-hidden p-3">
+                <AdminCard key={p.id} className="overflow-hidden p-3.5">
                   <div className="flex items-center gap-3">
                     <img
                       src={p.image}
                       alt={p.shortName}
-                      className="h-14 w-12 shrink-0 rounded bg-white object-contain p-0.5"
+                      className="h-14 w-12 shrink-0 rounded-lg bg-white object-contain p-0.5"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-[hsl(var(--admin-text))]">
+                      <p className="truncate text-[13px] font-semibold text-[hsl(var(--admin-text))]">
                         {p.shortName}
                       </p>
-                      <p className="flex items-center gap-1 text-[10px] text-[hsl(var(--admin-text-tertiary))]">
+                      <p className="flex items-center gap-1.5 text-[11px] text-[hsl(var(--admin-text-secondary))]">
                         <span
-                          className="h-2 w-2 rounded-full border border-white/25"
+                          className="h-2.5 w-2.5 rounded-full border border-white/25"
                           style={{ backgroundColor: p.colorCode }}
                         />
                         {p.color}
                       </p>
-                      <p className="mt-0.5 font-mono text-xs font-bold text-[hsl(var(--admin-accent))]">
+                      <p className="mt-0.5 font-mono text-[13px] font-bold text-[hsl(var(--admin-accent))]">
                         {npr(p.price)}
                       </p>
                     </div>
                   </div>
-                  <div className="mt-2.5 grid grid-cols-6 gap-1">
+                  <div className="mt-3 grid grid-cols-6 gap-1.5">
                     {sizes.map((sz) => {
                       const stock = p.stock[sz] ?? 0;
                       return (
@@ -183,8 +212,11 @@ function AdminPosPage() {
                           key={sz}
                           type="button"
                           disabled={stock === 0}
-                          onClick={() => addItem(p, sz)}
-                          className="rounded border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface-2))] py-1 font-mono text-[10px] text-[hsl(var(--admin-text))] hover:border-[hsl(var(--admin-accent))] disabled:opacity-30"
+                          onClick={() => {
+                            addItem(p, sz);
+                            toast.success(`Added ${p.shortName} (${sz})`);
+                          }}
+                          className="min-h-[34px] rounded-md border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface-2))] font-mono text-[11px] font-semibold text-[hsl(var(--admin-text))] hover:border-[hsl(var(--admin-accent))] hover:bg-[hsl(var(--admin-surface-3))] active:scale-95 disabled:opacity-25"
                           title={`${stock} left`}
                         >
                           {sz}
@@ -195,10 +227,26 @@ function AdminPosPage() {
                 </AdminCard>
               ))}
             </div>
+
+            {/* Sticky Mobile Cart Jump Bar when items are in cart */}
+            {cartItemCount > 0 && (
+              <div className="sticky bottom-2 z-20 xl:hidden">
+                <button
+                  type="button"
+                  onClick={() => setMobilePane("checkout")}
+                  className="flex min-h-[52px] w-full items-center justify-between rounded-xl bg-[hsl(var(--admin-accent))] px-4 text-[13.5px] font-bold text-[hsl(var(--admin-accent-fg))] shadow-xl"
+                >
+                  <span>
+                    {cartItemCount} item{cartItemCount > 1 ? "s" : ""} · {npr(totalAmount)}
+                  </span>
+                  <span>Review &amp; Checkout →</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Right POS / DM Order Console */}
-          <div className="xl:col-span-5">
+          <div className={`xl:col-span-5 ${mobilePane === "catalog" ? "hidden xl:block" : "block"}`}>
             <AdminCard className="p-5">
               <form onSubmit={handleCheckout} className="space-y-4">
                 <div>
@@ -348,7 +396,7 @@ function AdminPosPage() {
                   <input
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                    placeholder="Coupon (e.g. LAYMON10)"
+                    placeholder="Coupon (LAYMON10)"
                     className="admin-input font-mono uppercase"
                   />
                   {paymentMethod === "qr" && (

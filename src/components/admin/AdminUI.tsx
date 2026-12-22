@@ -5,7 +5,7 @@ export function AdminCard({ children, className, ...props }: HTMLAttributes<HTML
   return (
     <div
       className={cn(
-        "rounded-xl border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] overflow-x-auto overflow-y-hidden",
+        "rounded-xl border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] shadow-[0_1px_3px_rgba(0,0,0,0.12)] overflow-x-auto overflow-y-hidden",
         className,
       )}
       {...props}
@@ -18,12 +18,17 @@ export function AdminCard({ children, className, ...props }: HTMLAttributes<HTML
 export type BadgeVariant = "neutral" | "success" | "warning" | "danger" | "info" | "accent";
 
 const badgeStyles: Record<BadgeVariant, string> = {
-  neutral: "bg-[hsl(var(--admin-surface-3))] text-[hsl(var(--admin-text-secondary))]",
-  success: "bg-[hsl(var(--admin-success-soft))] text-[hsl(var(--admin-success))]",
-  warning: "bg-[hsl(var(--admin-warning-soft))] text-[hsl(var(--admin-warning))]",
-  danger: "bg-[hsl(var(--admin-danger-soft))] text-[hsl(var(--admin-danger))]",
-  info: "bg-[hsl(var(--admin-info-soft))] text-[hsl(var(--admin-info))]",
-  accent: "bg-[hsl(var(--admin-accent-soft))] text-[hsl(var(--admin-accent))]",
+  neutral:
+    "border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface-2))] text-[hsl(var(--admin-text-secondary))]",
+  success:
+    "border border-[hsl(var(--admin-success)/0.3)] bg-[hsl(var(--admin-success-soft))] text-[hsl(var(--admin-success))]",
+  warning:
+    "border border-[hsl(var(--admin-warning)/0.3)] bg-[hsl(var(--admin-warning-soft))] text-[hsl(var(--admin-warning))]",
+  danger:
+    "border border-[hsl(var(--admin-danger)/0.3)] bg-[hsl(var(--admin-danger-soft))] text-[hsl(var(--admin-danger))]",
+  info: "border border-[hsl(var(--admin-info)/0.3)] bg-[hsl(var(--admin-info-soft))] text-[hsl(var(--admin-info))]",
+  accent:
+    "border border-[hsl(var(--admin-accent)/0.28)] bg-[hsl(var(--admin-accent-soft))] text-[hsl(var(--admin-accent))]",
 };
 
 export function AdminBadge({
@@ -38,7 +43,7 @@ export function AdminBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium",
+        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 text-[11.5px] font-semibold tracking-tight",
         badgeStyles[variant],
         className,
       )}
@@ -60,7 +65,7 @@ const dotColors: Record<DotColor, string> = {
 
 export function StatusDot({ color = "neutral", pulse }: { color?: DotColor; pulse?: boolean }) {
   return (
-    <span className="relative flex h-2 w-2 shrink-0">
+    <span className="relative flex h-2.5 w-2.5 shrink-0">
       {pulse && (
         <span
           className={cn(
@@ -69,7 +74,7 @@ export function StatusDot({ color = "neutral", pulse }: { color?: DotColor; puls
           )}
         />
       )}
-      <span className={cn("relative inline-flex h-2 w-2 rounded-full", dotColors[color])} />
+      <span className={cn("relative inline-flex h-2.5 w-2.5 rounded-full", dotColors[color])} />
     </span>
   );
 }
@@ -77,13 +82,13 @@ export function StatusDot({ color = "neutral", pulse }: { color?: DotColor; puls
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 const btnStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[hsl(var(--admin-accent))] text-[hsl(var(--admin-accent-fg))] hover:bg-[hsl(var(--admin-accent-hover))]",
+    "bg-[hsl(var(--admin-accent))] text-[hsl(var(--admin-accent-fg))] hover:bg-[hsl(var(--admin-accent-hover))] shadow-sm",
   secondary:
-    "border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] text-[hsl(var(--admin-text))] hover:bg-[hsl(var(--admin-surface-2))]",
+    "border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface-2))] text-[hsl(var(--admin-text))] hover:border-[hsl(var(--admin-border-hover))] hover:bg-[hsl(var(--admin-surface-3))]",
   ghost:
     "text-[hsl(var(--admin-text-secondary))] hover:bg-[hsl(var(--admin-surface-2))] hover:text-[hsl(var(--admin-text))]",
   danger:
-    "bg-[hsl(var(--admin-danger-soft))] text-[hsl(var(--admin-danger))] hover:bg-[hsl(var(--admin-danger)/0.2)]",
+    "border border-[hsl(var(--admin-danger)/0.3)] bg-[hsl(var(--admin-danger-soft))] text-[hsl(var(--admin-danger))] hover:bg-[hsl(var(--admin-danger)/0.22)]",
 };
 
 export function AdminButton({
@@ -107,7 +112,7 @@ export function AdminButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-medium transition-colors disabled:opacity-40",
+        "inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-[13.5px] font-semibold transition-colors active:scale-[0.99] disabled:opacity-40",
         btnStyles[variant],
         className,
       )}
@@ -127,11 +132,15 @@ export function SectionHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-2.5">
       <div>
-        <h2 className="text-[15px] font-semibold text-[hsl(var(--admin-text))]">{title}</h2>
+        <h2 className="text-[16px] font-semibold tracking-tight text-[hsl(var(--admin-text))]">
+          {title}
+        </h2>
         {subtitle && (
-          <p className="mt-0.5 text-xs text-[hsl(var(--admin-text-tertiary))]">{subtitle}</p>
+          <p className="mt-0.5 text-[12.5px] text-[hsl(var(--admin-text-secondary))]">
+            {subtitle}
+          </p>
         )}
       </div>
       {action}
@@ -151,12 +160,12 @@ export function AdminEmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center py-14 text-center">
+    <div className="flex flex-col items-center justify-center px-4 py-14 text-center">
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[hsl(var(--admin-surface-2))]">
-        <Icon className="h-5 w-5 text-[hsl(var(--admin-text-tertiary))]" strokeWidth={1.5} />
+        <Icon className="h-5 w-5 text-[hsl(var(--admin-text-secondary))]" strokeWidth={1.6} />
       </div>
-      <h3 className="text-[15px] font-medium text-[hsl(var(--admin-text))]">{title}</h3>
-      <p className="mt-1 max-w-xs text-[13px] text-[hsl(var(--admin-text-tertiary))]">
+      <h3 className="text-[15px] font-semibold text-[hsl(var(--admin-text))]">{title}</h3>
+      <p className="mt-1 max-w-xs text-[13.5px] text-[hsl(var(--admin-text-secondary))]">
         {description}
       </p>
       {action && <div className="mt-4">{action}</div>}
@@ -166,7 +175,7 @@ export function AdminEmptyState({
 
 export function TableHeader({ children }: { children: ReactNode }) {
   return (
-    <thead>
+    <thead className="bg-[hsl(var(--admin-surface-2)/0.65)]">
       <tr className="border-b border-[hsl(var(--admin-border))]">{children}</tr>
     </thead>
   );
@@ -176,7 +185,7 @@ export function Th({ children, className }: { children?: ReactNode; className?: 
   return (
     <th
       className={cn(
-        "px-4 py-3 text-left text-[11px] font-medium uppercase tracking-wider text-[hsl(var(--admin-text-tertiary))]",
+        "px-4 py-3.5 text-left text-[11.5px] font-semibold uppercase tracking-wider text-[hsl(var(--admin-text-secondary))]",
         className,
       )}
     >
@@ -200,7 +209,7 @@ export function Td({
     <td
       colSpan={colSpan}
       onClick={onClick}
-      className={cn("px-4 py-3 text-[13px] text-[hsl(var(--admin-text-secondary))]", className)}
+      className={cn("px-4 py-3.5 text-[13.5px] text-[hsl(var(--admin-text))]", className)}
     >
       {children}
     </td>
@@ -220,7 +229,7 @@ export function Tr({
     <tr
       onClick={onClick}
       className={cn(
-        "border-b border-[hsl(var(--admin-border)/0.5)] transition-colors hover:bg-[hsl(var(--admin-surface-2))]",
+        "border-b border-[hsl(var(--admin-border)/0.6)] transition-colors hover:bg-[hsl(var(--admin-surface-2))]",
         onClick && "cursor-pointer",
         className,
       )}
@@ -259,7 +268,7 @@ export function Sparkline({
         points={points}
         fill="none"
         stroke={color}
-        strokeWidth="1.5"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -287,7 +296,7 @@ export function Avatar({ name, src, size = 34 }: { name: string; src?: string; s
   return (
     <span
       style={{ width: size, height: size }}
-      className="inline-flex shrink-0 items-center justify-center rounded-full bg-[hsl(var(--admin-accent-soft))] text-[11px] font-bold text-[hsl(var(--admin-accent))]"
+      className="inline-flex shrink-0 items-center justify-center rounded-full border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-accent-soft))] text-[11px] font-bold text-[hsl(var(--admin-accent))]"
     >
       {initials || "LM"}
     </span>

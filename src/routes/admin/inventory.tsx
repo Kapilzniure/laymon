@@ -179,9 +179,9 @@ function AdminInventoryPage() {
         </div>
 
         {/* Toolbar */}
-        <div className="mt-5 mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative w-64">
+        <div className="mt-5 mb-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--admin-text-tertiary))]" />
               <input
                 type="text"
@@ -194,7 +194,7 @@ function AdminInventoryPage() {
             <select
               value={selectedWarehouse}
               onChange={(e) => setSelectedWarehouse(e.target.value)}
-              className="admin-input w-52"
+              className="admin-input w-full sm:w-56"
             >
               <option value="all">All Locations (Combined)</option>
               {state.warehouses.map((w) => (
@@ -205,12 +205,81 @@ function AdminInventoryPage() {
             </select>
           </div>
           <AdminButton variant="secondary" onClick={handleExportCsv}>
-            <Download className="h-3.5 w-3.5" /> Export Matrix CSV
+            <Download className="h-4 w-4" /> Export Matrix CSV
           </AdminButton>
         </div>
 
-        {/* Size × Color Matrix Table */}
-        <AdminCard className="overflow-hidden">
+        {/* Mobile Tappable Variant Cards (Zero Horizontal Scroll) */}
+        <div className="space-y-3 md:hidden">
+          {filtered.map((p) => {
+            const rowTotal = sizes.reduce((sum, sz) => sum + (p.stock[sz] ?? 0), 0);
+            return (
+              <AdminCard key={p.id} className="p-3.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <img
+                      src={p.image}
+                      alt={p.shortName}
+                      className="h-11 w-10 shrink-0 rounded-lg bg-white object-contain p-0.5"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-[13.5px] font-semibold text-[hsl(var(--admin-text))]">
+                        {p.shortName}
+                      </p>
+                      <p className="truncate text-[11.5px] text-[hsl(var(--admin-text-secondary))]">
+                        {p.color} · {p.category}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5 font-mono text-[13px] font-bold">
+                    <StatusDot
+                      color={rowTotal === 0 ? "danger" : rowTotal <= 8 ? "warning" : "success"}
+                    />
+                    {rowTotal}
+                  </div>
+                </div>
+
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {sizes.map((sz) => {
+                    const split = state.variantWarehouseSplit[variantKey(p.id, sz)];
+                    const displayQty =
+                      selectedWarehouse === "loc-ktm"
+                        ? (split?.store ?? 0)
+                        : selectedWarehouse === "loc-dc"
+                          ? (split?.warehouse ?? p.stock[sz] ?? 0)
+                          : (p.stock[sz] ?? 0);
+                    return (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => {
+                          setEditingCell({ product: p, size: sz });
+                          setWarehouseDelta(5);
+                          setStoreDelta(0);
+                          setNote(`Restock ${p.shortName} (${sz})`);
+                        }}
+                        className={cn(
+                          "flex min-h-[42px] items-center justify-between rounded-lg border px-3 font-mono text-[12.5px] font-semibold transition-colors active:scale-95",
+                          displayQty === 0
+                            ? "border-[hsl(var(--admin-danger)/0.45)] bg-[hsl(var(--admin-danger-soft))] text-[hsl(var(--admin-danger))]"
+                            : displayQty <= 3
+                              ? "border-[hsl(var(--admin-warning)/0.45)] bg-[hsl(var(--admin-warning-soft))] text-[hsl(var(--admin-warning))]"
+                              : "border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface-2))] text-[hsl(var(--admin-text))]",
+                        )}
+                      >
+                        <span className="opacity-75">{sz}</span>
+                        <span>{displayQty}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </AdminCard>
+            );
+          })}
+        </div>
+
+        {/* Desktop Size × Color Matrix Table */}
+        <AdminCard className="hidden overflow-hidden md:block">
           <div className="border-b border-[hsl(var(--admin-border))] p-4">
             <SectionHeader
               title="Variant Matrix Editor (Size XS–XXL × Colorway)"

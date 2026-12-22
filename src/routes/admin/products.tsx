@@ -109,9 +109,9 @@ function AdminProductsPage() {
 
       <div className="p-3.5 sm:p-6">
         {/* Toolbar */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative w-64">
+        <div className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--admin-text-tertiary))]" />
               <input
                 type="text"
@@ -124,7 +124,7 @@ function AdminProductsPage() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="admin-input w-48"
+              className="admin-input w-full sm:w-52"
             >
               <option value="All">All Categories ({products.length})</option>
               {CATEGORIES.map((c) => (
@@ -135,7 +135,7 @@ function AdminProductsPage() {
             </select>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] p-0.5">
+          <div className="hidden items-center gap-1 rounded-lg border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] p-0.5 md:flex">
             <button
               type="button"
               onClick={() => setView("table")}
@@ -165,9 +165,65 @@ function AdminProductsPage() {
           </div>
         </div>
 
-        {/* Table View */}
+        {/* Mobile Clean Cards (Always Card-First on Phones) */}
+        <div className="space-y-3 md:hidden">
+          {filtered.map((p) => {
+            const totalStock = sizes.reduce((sum, s) => sum + (p.stock[s] ?? 0), 0);
+            return (
+              <AdminCard key={p.id} className="p-3.5">
+                <div className="flex items-start gap-3">
+                  <img
+                    src={p.image}
+                    alt={p.shortName}
+                    className="h-16 w-14 shrink-0 rounded-lg bg-white object-contain p-1"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[14px] font-semibold leading-snug text-[hsl(var(--admin-text))]">
+                        {p.shortName}
+                      </p>
+                      <AdminBadge
+                        variant={
+                          p.badge === "SOLD OUT"
+                            ? "danger"
+                            : p.badge === "LOW STOCK"
+                              ? "warning"
+                              : "accent"
+                        }
+                      >
+                        {p.badge}
+                      </AdminBadge>
+                    </div>
+                    <p className="mt-0.5 text-[12px] text-[hsl(var(--admin-text-secondary))]">
+                      {p.color} · {p.category}
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <span className="font-mono text-[14px] font-bold text-[hsl(var(--admin-text))]">
+                          {npr(p.price)}
+                        </span>
+                        <span className="ml-2 font-mono text-[11.5px] text-[hsl(var(--admin-text-secondary))]">
+                          {totalStock} pcs
+                        </span>
+                      </div>
+                      <AdminButton
+                        variant="secondary"
+                        className="min-h-[36px] px-3 py-1 text-[12px]"
+                        onClick={() => setEditing(p)}
+                      >
+                        <Edit3 className="h-3.5 w-3.5" /> Edit
+                      </AdminButton>
+                    </div>
+                  </div>
+                </div>
+              </AdminCard>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table / Grid View */}
         {view === "table" ? (
-          <AdminCard className="overflow-hidden">
+          <AdminCard className="hidden overflow-hidden md:block">
             <div className="admin-scroll overflow-x-auto">
               <table className="w-full">
                 <TableHeader>
@@ -292,7 +348,7 @@ function AdminProductsPage() {
             </div>
           </AdminCard>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">
             {filtered.map((p) => (
               <AdminCard key={p.id} className="overflow-hidden">
                 <div className="relative aspect-[4/5] bg-white p-4">

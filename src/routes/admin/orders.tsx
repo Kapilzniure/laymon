@@ -120,41 +120,50 @@ function AdminOrdersPage() {
       />
 
       <div className="p-3.5 sm:p-6">
-        {/* Pipeline Filters */}
-        <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-9">
+        {/* Pipeline Filters — Sleek Horizontal Strip on Mobile, 9-Col Grid on Desktop */}
+        <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-9 lg:overflow-visible">
           <button
             type="button"
             onClick={() => setStatusFilter("all")}
             className={cn(
-              "rounded-lg border p-2.5 text-center transition-colors",
+              "min-w-[78px] shrink-0 rounded-xl border px-3 py-2 text-center transition-colors lg:min-w-0",
               statusFilter === "all"
-                ? "border-[hsl(var(--admin-accent))] bg-[hsl(var(--admin-accent-soft))]"
-                : "border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))]",
+                ? "border-[hsl(var(--admin-accent))] bg-[hsl(var(--admin-surface-3))] text-[hsl(var(--admin-text))]"
+                : "border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] text-[hsl(var(--admin-text-secondary))]",
             )}
           >
-            <p className="text-lg font-semibold text-[hsl(var(--admin-text))]">{state.orders.length}</p>
-            <p className="text-[10px] text-[hsl(var(--admin-text-tertiary))]">All</p>
+            <p className="text-[17px] font-bold leading-tight text-[hsl(var(--admin-text))]">
+              {state.orders.length}
+            </p>
+            <p className="mt-0.5 text-[10.5px] font-medium text-[hsl(var(--admin-text-secondary))]">
+              All
+            </p>
           </button>
           {PIPELINE.map((stage) => {
             const count = state.orders.filter((o) => o.status === stage.status).length;
+            const active = statusFilter === stage.status;
             return (
               <button
                 key={stage.status}
                 type="button"
                 onClick={() => setStatusFilter(stage.status)}
                 className={cn(
-                  "rounded-lg border p-2.5 text-center transition-colors",
-                  statusFilter === stage.status
-                    ? "border-[hsl(var(--admin-accent))] bg-[hsl(var(--admin-accent-soft))]"
-                    : "border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))]",
+                  "min-w-[82px] shrink-0 rounded-xl border px-3 py-2 text-center transition-colors lg:min-w-0",
+                  active
+                    ? "border-[hsl(var(--admin-accent))] bg-[hsl(var(--admin-surface-3))] text-[hsl(var(--admin-text))]"
+                    : "border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] text-[hsl(var(--admin-text-secondary))]",
                 )}
               >
                 <div
                   className="mx-auto mb-1 h-1.5 w-1.5 rounded-full"
                   style={{ backgroundColor: stage.color }}
                 />
-                <p className="text-lg font-semibold text-[hsl(var(--admin-text))]">{count}</p>
-                <p className="text-[10px] text-[hsl(var(--admin-text-tertiary))]">{stage.label}</p>
+                <p className="text-[17px] font-bold leading-tight text-[hsl(var(--admin-text))]">
+                  {count}
+                </p>
+                <p className="mt-0.5 whitespace-nowrap text-[10.5px] font-medium text-[hsl(var(--admin-text-secondary))]">
+                  {stage.label}
+                </p>
               </button>
             );
           })}

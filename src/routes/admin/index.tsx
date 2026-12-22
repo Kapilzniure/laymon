@@ -182,31 +182,31 @@ function AdminDashboardPage() {
       />
 
       <div className="p-3.5 sm:p-6">
-        {/* Mobile quick actions */}
-        <div className="mb-4 flex gap-2 overflow-x-auto pb-1 lg:hidden">
+        {/* Sleek single-row mobile quick actions */}
+        <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-0.5 lg:hidden">
           <Link
             to="/admin/pos"
-            className="flex shrink-0 items-center gap-2 rounded-xl bg-[hsl(var(--admin-accent))] px-4 py-2.5 text-xs font-semibold text-[hsl(var(--admin-accent-fg))]"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[hsl(var(--admin-border-hover))] bg-[hsl(var(--admin-surface-3))] px-3.5 text-[12px] font-semibold text-[hsl(var(--admin-text))]"
           >
-            <Terminal className="h-4 w-4" /> POS / DM Order
+            <Terminal className="h-3.5 w-3.5 text-[hsl(var(--admin-accent))]" /> POS / DM
           </Link>
           <Link
             to="/admin/orders"
-            className="flex shrink-0 items-center gap-2 rounded-xl border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] px-4 py-2.5 text-xs font-semibold text-[hsl(var(--admin-text))]"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] px-3.5 text-[12px] font-medium text-[hsl(var(--admin-text))]"
           >
-            <ShoppingBag className="h-4 w-4 text-[hsl(var(--admin-info))]" /> Orders
+            <ShoppingBag className="h-3.5 w-3.5 text-[hsl(var(--admin-text-secondary))]" /> Orders ({state.orders.length})
           </Link>
           <Link
             to="/admin/inventory"
-            className="flex shrink-0 items-center gap-2 rounded-xl border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] px-4 py-2.5 text-xs font-semibold text-[hsl(var(--admin-text))]"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] px-3.5 text-[12px] font-medium text-[hsl(var(--admin-text))]"
           >
-            <Warehouse className="h-4 w-4 text-[hsl(var(--admin-accent))]" /> Stock Matrix
+            <Warehouse className="h-3.5 w-3.5 text-[hsl(var(--admin-text-secondary))]" /> Stock
           </Link>
           <Link
-            to="/admin/ai-assistant"
-            className="flex shrink-0 items-center gap-2 rounded-xl border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] px-4 py-2.5 text-xs font-semibold text-[hsl(var(--admin-text))]"
+            to="/admin/products"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[hsl(var(--admin-border))] bg-[hsl(var(--admin-surface))] px-3.5 text-[12px] font-medium text-[hsl(var(--admin-text))]"
           >
-            <Sparkles className="h-4 w-4 text-[hsl(var(--admin-warning))]" /> AI Copilot
+            <Package className="h-3.5 w-3.5 text-[hsl(var(--admin-text-secondary))]" /> Catalog
           </Link>
         </div>
 
@@ -253,33 +253,33 @@ function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* KPI Cards */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {/* KPI Cards — Clean compact 2-col on mobile (no cramped sparklines), full 6-col on wide desktop */}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
           {kpiCards.map((kpi) => {
             const Icon = kpi.icon;
             return (
-              <AdminCard key={kpi.label} className="p-4">
+              <AdminCard key={kpi.label} className="p-3.5 sm:p-4">
                 <div className="flex items-start justify-between">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[hsl(var(--admin-surface-2))]">
-                    <Icon className="h-4 w-4" style={{ color: kpi.color }} strokeWidth={1.6} />
+                    <Icon className="h-4 w-4" style={{ color: kpi.color }} strokeWidth={1.8} />
                   </div>
-                  <span className="flex items-center gap-0.5 text-[11px] font-medium text-[hsl(var(--admin-success))]">
+                  <span className="flex items-center gap-0.5 text-[10.5px] font-semibold text-[hsl(var(--admin-success))]">
                     <ArrowUpRight className="h-3 w-3" />
                     Live
                   </span>
                 </div>
-                <div className="mt-3">
-                  <p className="text-[19px] font-semibold tracking-tight text-[hsl(var(--admin-text))]">
+                <div className="mt-2.5 sm:mt-3">
+                  <p className="truncate text-[17px] font-bold tracking-tight text-[hsl(var(--admin-text))] sm:text-[21px]">
                     {kpi.value}
                   </p>
-                  <p className="text-[11px] font-medium text-[hsl(var(--admin-text-tertiary))]">
+                  <p className="mt-0.5 truncate text-[11.5px] font-medium text-[hsl(var(--admin-text-secondary))]">
                     {kpi.label}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-[hsl(var(--admin-text-secondary))]">
+                  <p className="mt-0.5 truncate text-[10.5px] text-[hsl(var(--admin-text-tertiary))]">
                     {kpi.delta}
                   </p>
                 </div>
-                <div className="mt-2">
+                <div className="mt-2 hidden sm:block">
                   <Sparkline data={kpi.spark} color={kpi.color} width={96} height={20} />
                 </div>
               </AdminCard>
